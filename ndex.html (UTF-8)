@@ -1,0 +1,3153 @@
+```html
+<!DOCTYPE html>
+<html lang="ms" data-theme="aurora" data-font="normal" data-contrast="normal" data-dyslexia="off" data-motion="normal">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="Orbita 3D: Permainan Pembelajaran Interaktif Bahasa Inggeris, Bahasa Arab & Bahasa Melayu berasaskan UDL dengan 8 Unit (800 Kad), Orbit 3D Menu, Orbit Flashcard & Audio." />
+  <title>Orbita 3D • Pembelajaran Interaktif UDL (EN · AR · BM)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-1: #0b1026;
+      --bg-2: #171f47;
+      --bg-3: #2a1852;
+      --accent: #38bdf8;
+      --accent-2: #a855f7;
+      --accent-3: #22d3ee;
+      --good: #10b981;
+      --warn: #f59e0b;
+      --bad: #ef4444;
+      --text: #f8fafc;
+      --text-soft: #cbd5e1;
+      --text-dim: #94a3b8;
+      --glass: rgba(15, 23, 42, 0.62);
+      --glass-strong: rgba(15, 23, 42, 0.86);
+      --card-front-a: rgba(30, 41, 82, 0.94);
+      --card-front-b: rgba(15, 23, 52, 0.96);
+      --card-back-a: rgba(19, 78, 74, 0.95);
+      --card-back-b: rgba(15, 42, 62, 0.97);
+      --border: rgba(148, 163, 184, 0.25);
+      --border-strong: rgba(56, 189, 248, 0.55);
+      --shadow: 0 22px 55px rgba(2, 6, 23, 0.52);
+      --radius: 24px;
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-display: "Fredoka", "Plus Jakarta Sans", system-ui, sans-serif;
+      --font-ar: "Noto Naskh Arabic", "Geeza Pro", "Traditional Arabic", "Amiri", serif;
+      --unit-color: #38bdf8;
+      --font-scale: 1;
+      --letter-spacing: 0;
+      --line-height: 1.5;
+    }
+
+    html[data-theme="pelangi"] {
+      --bg-1: #0ea5e9;
+      --bg-2: #6366f1;
+      --bg-3: #ec4899;
+      --glass: rgba(15, 23, 42, 0.42);
+      --glass-strong: rgba(15, 23, 42, 0.78);
+      --card-front-a: rgba(30, 58, 138, 0.93);
+      --card-front-b: rgba(49, 46, 129, 0.95);
+      --card-back-a: rgba(13, 148, 136, 0.94);
+      --card-back-b: rgba(15, 118, 110, 0.96);
+      --border: rgba(255, 255, 255, 0.34);
+    }
+
+    html[data-theme="zamrud"] {
+      --bg-1: #042f2e;
+      --bg-2: #064e3b;
+      --bg-3: #1e3a5f;
+      --accent: #2dd4bf;
+      --accent-2: #fbbf24;
+      --accent-3: #34d399;
+      --card-front-a: rgba(6, 78, 59, 0.94);
+      --card-front-b: rgba(15, 41, 46, 0.96);
+      --card-back-a: rgba(113, 63, 18, 0.94);
+      --card-back-b: rgba(69, 26, 3, 0.96);
+    }
+
+    html[data-theme="senja"] {
+      --bg-1: #2e1065;
+      --bg-2: #831843;
+      --bg-3: #c2410c;
+      --accent: #fbbf24;
+      --accent-2: #f472b6;
+      --accent-3: #fb923c;
+      --card-front-a: rgba(76, 29, 149, 0.93);
+      --card-front-b: rgba(88, 28, 135, 0.96);
+      --card-back-a: rgba(154, 52, 18, 0.94);
+      --card-back-b: rgba(124, 45, 18, 0.96);
+    }
+
+    html[data-theme="taman"] {
+      --bg-1: #0f172a;
+      --bg-2: #1e293b;
+      --bg-3: #312e81;
+      --accent: #818cf8;
+      --accent-2: #38bdf8;
+      --card-front-a: rgba(30, 41, 59, 0.96);
+      --card-front-b: rgba(15, 23, 42, 0.98);
+      --card-back-a: rgba(49, 46, 129, 0.96);
+      --card-back-b: rgba(30, 27, 75, 0.98);
+    }
+
+    html[data-font="small"] { --font-scale: 0.9; }
+    html[data-font="normal"] { --font-scale: 1; }
+    html[data-font="large"] { --font-scale: 1.12; }
+    html[data-font="xlarge"] { --font-scale: 1.24; }
+
+    html[data-dyslexia="on"] {
+      --font-sans: "Trebuchet MS", "Verdana", "Comic Sans MS", sans-serif;
+      --font-display: "Trebuchet MS", "Verdana", sans-serif;
+      --letter-spacing: 0.055em;
+      --line-height: 1.75;
+    }
+
+    html[data-contrast="high"] {
+      --bg-1: #000000;
+      --bg-2: #0a0a0a;
+      --bg-3: #000000;
+      --glass: #000000;
+      --glass-strong: #000000;
+      --card-front-a: #000000;
+      --card-front-b: #111111;
+      --card-back-a: #001c00;
+      --card-back-b: #000000;
+      --text: #ffffff;
+      --text-soft: #fde047;
+      --text-dim: #fef08a;
+      --border: #fde047;
+      --border-strong: #ffffff;
+      --accent: #fde047;
+      --accent-2: #38bdf8;
+    }
+
+    html[data-motion="reduced"] *, html[data-motion="reduced"] *::before, html[data-motion="reduced"] *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.12s !important;
+      scroll-behavior: auto !important;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      min-height: 100%;
+      width: 100%;
+      overflow-x: hidden;
+      font-family: var(--font-sans);
+      font-size: calc(16px * var(--font-scale));
+      letter-spacing: var(--letter-spacing);
+      line-height: var(--line-height);
+      color: var(--text);
+      background: linear-gradient(135deg, var(--bg-1) 0%, var(--bg-2) 52%, var(--bg-3) 100%);
+      transition: background 1.2s ease, color 0.3s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    #bgCanvas, #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    #bgCanvas { z-index: 0; }
+    #confettiCanvas { z-index: 90; }
+
+    .bg-aurora {
+      position: fixed;
+      inset: -20%;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 18% 22%, rgba(56, 189, 248, 0.24), transparent 42%),
+        radial-gradient(circle at 82% 18%, rgba(168, 85, 247, 0.24), transparent 45%),
+        radial-gradient(circle at 52% 85%, rgba(45, 212, 191, 0.18), transparent 44%);
+      animation: auroraDrift 22s ease-in-out infinite alternate;
+      opacity: 0.9;
+    }
+    html[data-contrast="high"] .bg-aurora,
+    html[data-contrast="high"] #bgCanvas { opacity: 0.15; }
+
+    @keyframes auroraDrift {
+      0% { transform: translate3d(-2%, -1%, 0) scale(1); }
+      50% { transform: translate3d(2%, 2%, 0) scale(1.06); }
+      100% { transform: translate3d(-1%, 3%, 0) scale(1.02); }
+    }
+
+    .app-shell {
+      position: relative;
+      z-index: 2;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      padding-bottom: env(safe-area-inset-bottom, 16px);
+    }
+
+    button, input, select {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: 0;
+      background: none;
+    }
+    button:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .skip-link {
+      position: fixed;
+      top: -80px;
+      left: 12px;
+      z-index: 200;
+      background: var(--accent);
+      color: #020617;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-weight: 800;
+      text-decoration: none;
+    }
+    .skip-link:focus { top: 12px; }
+
+    /* HEADER */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px clamp(12px, 3vw, 28px);
+      padding-top: max(10px, env(safe-area-inset-top));
+      background: rgba(10, 15, 34, 0.62);
+      -webkit-backdrop-filter: blur(18px);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+    html[data-contrast="high"] .topbar { background: #000; border-bottom: 2px solid var(--border); }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-align: left;
+      flex-shrink: 0;
+    }
+    .brand-orb {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 1.25rem;
+      background: radial-gradient(circle at 30% 30%, #7dd3fc, #6366f1 65%, #312e81);
+      box-shadow: 0 0 22px rgba(56, 189, 248, 0.45);
+      border: 1.5px solid rgba(255, 255, 255, 0.4);
+      animation: slowSpin 14s linear infinite;
+    }
+    @keyframes slowSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    .brand-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.12rem;
+      line-height: 1.1;
+      letter-spacing: 0.01em;
+    }
+    .brand-sub {
+      font-size: 0.7rem;
+      color: var(--text-soft);
+      font-weight: 600;
+    }
+
+    .topbar-stats {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      font-size: 0.8rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .icon-btn {
+      height: 38px;
+      min-width: 38px;
+      padding: 0 11px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      color: var(--text);
+      transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+    }
+    .icon-btn:hover { transform: translateY(-1px); border-color: var(--accent); background: rgba(56, 189, 248, 0.18); }
+    .icon-btn.active { background: var(--accent); color: #020617; border-color: var(--accent); }
+
+    /* VIEWS */
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 14px clamp(12px, 3vw, 24px) 28px;
+    }
+    .view { display: none; flex-direction: column; gap: 16px; width: 100%; }
+    .view.active { display: flex; animation: fadeUp 0.35s ease; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* HOME / ORBIT 3D MENU */
+    .hero-copy {
+      text-align: center;
+      max-width: 780px;
+      margin: 4px auto 0;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: #bae6fd;
+      font-size: 0.76rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    html[data-contrast="high"] .hero-badge { color: #fde047; border-color: #fde047; background: #000; }
+    .hero-copy h1 {
+      font-family: var(--font-display);
+      font-size: clamp(1.6rem, 4vw, 2.5rem);
+      line-height: 1.15;
+      margin-bottom: 6px;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+    }
+    .hero-copy p {
+      font-size: clamp(0.88rem, 1.8vw, 1rem);
+      color: var(--text-soft);
+    }
+
+    /* THEME CAROUSEL INDICATOR */
+    .bg-carousel-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .bg-dot {
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.45);
+      color: var(--text-soft);
+      transition: all 0.2s ease;
+    }
+    .bg-dot.active {
+      background: var(--text);
+      color: #020617;
+      border-color: var(--text);
+      transform: scale(1.05);
+    }
+
+    /* 3D ORBIT MENU STAGE */
+    .orbit-menu-stage {
+      position: relative;
+      width: 100%;
+      height: clamp(320px, 46vw, 405px);
+      perspective: 1400px;
+      -webkit-perspective: 1400px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      touch-action: pan-y;
+      user-select: none;
+      -webkit-user-select: none;
+      cursor: grab;
+    }
+    .orbit-menu-stage:active { cursor: grabbing; }
+
+    .orbit-ring-glow {
+      position: absolute;
+      width: min(680px, 92vw);
+      height: 150px;
+      bottom: 18px;
+      border-radius: 50%;
+      border: 2px dashed rgba(56, 189, 248, 0.34);
+      transform: rotateX(76deg);
+      box-shadow: 0 0 60px rgba(56, 189, 248, 0.2) inset, 0 0 40px rgba(168, 85, 247, 0.16);
+      pointer-events: none;
+    }
+
+    .orbit-menu-ring {
+      position: relative;
+      width: 240px;
+      height: 295px;
+      transform-style: preserve-3d;
+      -webkit-transform-style: preserve-3d;
+      transition: transform 0.65s cubic-bezier(0.22, 0.88, 0.32, 1);
+    }
+
+    .unit-pod {
+      position: absolute;
+      inset: 0;
+      width: 240px;
+      height: 295px;
+      border-radius: 26px;
+      padding: 18px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+      background: linear-gradient(155deg, rgba(15, 23, 42, 0.9), rgba(30, 41, 82, 0.85));
+      border: 1.5px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 20px 45px rgba(2, 6, 23, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.06) inset;
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+      cursor: pointer;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease, opacity 0.35s ease, filter 0.35s ease;
+    }
+    html[data-contrast="high"] .unit-pod { background: #000; border: 2px solid var(--border); }
+    .unit-pod.is-center {
+      border-color: var(--pod-color, var(--accent));
+      box-shadow: 0 24px 60px rgba(2, 6, 23, 0.7), 0 0 36px color-mix(in srgb, var(--pod-color, #38bdf8) 55%, transparent);
+    }
+    .unit-pod-badge {
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      background: color-mix(in srgb, var(--pod-color, #38bdf8) 25%, rgba(0, 0, 0, 0.45));
+      border: 1px solid var(--pod-color, #38bdf8);
+      color: #fff;
+    }
+    .unit-pod-icon {
+      width: 78px;
+      height: 78px;
+      border-radius: 22px;
+      display: grid;
+      place-items: center;
+      font-size: 2.5rem;
+      background: radial-gradient(circle at 30% 25%, color-mix(in srgb, var(--pod-color, #38bdf8) 65%, white), color-mix(in srgb, var(--pod-color, #38bdf8) 45%, #0f172a));
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+    }
+    .unit-pod-title {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 700;
+      line-height: 1.22;
+    }
+    .unit-pod-desc {
+      font-size: 0.74rem;
+      color: var(--text-soft);
+      line-height: 1.3;
+    }
+    .pod-progress-wrap {
+      width: 100%;
+    }
+    .pod-progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--text-soft);
+      margin-bottom: 4px;
+    }
+    .progress-bar {
+      width: 100%;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--pod-color, var(--accent)), #fde047);
+      transition: width 0.35s ease;
+    }
+
+    /* ORBIT CONTROLS */
+    .orbit-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 18px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      border: 1px solid var(--border);
+      background: var(--glass);
+      color: var(--text);
+      transition: transform 0.16s ease, background 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .btn:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .btn:active { transform: translateY(0); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #020617;
+      border-color: transparent;
+      box-shadow: 0 10px 26px rgba(56, 189, 248, 0.32);
+    }
+    .btn-primary:hover { filter: brightness(1.08); }
+    .btn-success {
+      background: linear-gradient(135deg, #10b981, #34d399);
+      color: #022c22;
+      border-color: transparent;
+    }
+    .btn-warn {
+      background: linear-gradient(135deg, #f59e0b, #fbbf24);
+      color: #2e1005;
+      border-color: transparent;
+    }
+    .btn-sm { padding: 7px 12px; font-size: 0.8rem; border-radius: 11px; }
+
+    /* ACTIVE UNIT SPOTLIGHT PANEL */
+    .spotlight-panel {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding: 16px 20px;
+      border-radius: var(--radius);
+      background: var(--glass);
+      border: 1px solid var(--border);
+      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(16px);
+      box-shadow: var(--shadow);
+    }
+    .spotlight-info {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex: 1 1 280px;
+    }
+    .spotlight-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      font-size: 1.9rem;
+      flex-shrink: 0;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+    .spotlight-info h2 {
+      font-family: var(--font-display);
+      font-size: 1.18rem;
+      line-height: 1.2;
+    }
+    .spotlight-info p { font-size: 0.83rem; color: var(--text-soft); }
+    .spotlight-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    /* QUICK UNIT DOCK (ACCESSIBLE GRID) */
+    .section-label {
+      font-size: 0.82rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 10px;
+    }
+    .quick-card {
+      text-align: left;
+      padding: 12px;
+      border-radius: 16px;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+    .quick-card:hover { transform: translateY(-2px); border-color: var(--pod-color, var(--accent)); }
+    .quick-card.selected { border-color: var(--pod-color, var(--accent)); background: rgba(56, 189, 248, 0.14); }
+    .quick-top { display: flex; align-items: center; justify-content: space-between; font-size: 1.35rem; }
+    .quick-num { font-size: 0.7rem; font-weight: 800; color: var(--text-soft); padding: 2px 7px; border-radius: 999px; background: rgba(255,255,255,0.1); }
+    .quick-title { font-size: 0.82rem; font-weight: 700; line-height: 1.25; }
+
+    /* WORKSPACE */
+    .ws-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 12px 16px;
+      border-radius: 20px;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+    }
+    .ws-title-group { display: flex; align-items: center; gap: 12px; flex: 1 1 240px; }
+    .ws-unit-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      font-size: 1.55rem;
+      background: color-mix(in srgb, var(--unit-color) 35%, rgba(15, 23, 42, 0.8));
+      border: 1.5px solid var(--unit-color);
+      flex-shrink: 0;
+    }
+    .ws-title-group h2 { font-family: var(--font-display); font-size: 1.1rem; line-height: 1.2; }
+    .ws-title-group p { font-size: 0.78rem; color: var(--text-soft); }
+
+    .mode-tabs, .diff-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .tab-btn, .pill-btn {
+      padding: 7px 12px;
+      border-radius: 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-soft);
+      transition: all 0.16s ease;
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--unit-color), var(--accent-2));
+      color: #020617;
+      border-color: transparent;
+    }
+    .pill-btn.active {
+      background: var(--text);
+      color: #020617;
+      border-color: var(--text);
+    }
+
+    .ws-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .ws-progress-pill {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      min-width: 180px;
+      flex: 0 1 260px;
+    }
+
+    /* ORBIT 3D FLASHCARD CAROUSEL */
+    .mode-panel { display: none; flex-direction: column; gap: 14px; }
+    .mode-panel.active { display: flex; }
+
+    .card-orbit-stage {
+      position: relative;
+      width: 100%;
+      height: clamp(390px, 60vh, 470px);
+      perspective: 1500px;
+      -webkit-perspective: 1500px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      touch-action: pan-y;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .card-orbit-floor {
+      position: absolute;
+      bottom: 8px;
+      width: min(640px, 90vw);
+      height: 90px;
+      border-radius: 50%;
+      border: 2px dashed color-mix(in srgb, var(--unit-color) 45%, transparent);
+      transform: rotateX(78deg);
+      pointer-events: none;
+    }
+
+    .orbit-slot {
+      position: absolute;
+      width: min(370px, 86vw);
+      height: clamp(350px, 52vh, 415px);
+      transform-style: preserve-3d;
+      -webkit-transform-style: preserve-3d;
+      transition: transform 0.55s cubic-bezier(0.22, 0.86, 0.3, 1), opacity 0.45s ease, filter 0.45s ease;
+      cursor: pointer;
+    }
+
+    .flashcard-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      -webkit-transform-style: preserve-3d;
+      transition: transform 0.65s cubic-bezier(0.22, 0.88, 0.32, 1);
+    }
+    .orbit-slot.flipped .flashcard-inner {
+      transform: rotateY(180deg);
+    }
+
+    .card-face {
+      position: absolute;
+      inset: 0;
+      border-radius: 28px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border: 2px solid rgba(255, 255, 255, 0.24);
+      box-shadow: var(--shadow);
+      overflow-y: auto;
+    }
+    .card-front {
+      background: linear-gradient(155deg, var(--card-front-a), var(--card-front-b));
+    }
+    .card-back {
+      transform: rotateY(180deg);
+      background: linear-gradient(155deg, var(--card-back-a), var(--card-back-b));
+      border-color: rgba(45, 212, 191, 0.6);
+    }
+    html[data-contrast="high"] .card-face { border: 3px solid #fde047; }
+    .orbit-slot.is-center .card-front {
+      border-color: var(--unit-color);
+      box-shadow: 0 26px 60px rgba(2, 6, 23, 0.68), 0 0 38px color-mix(in srgb, var(--unit-color) 42%, transparent);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.74rem;
+      font-weight: 800;
+    }
+    .card-chip {
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    .card-chip.ar { background: rgba(45, 212, 191, 0.22); border-color: rgba(45, 212, 191, 0.55); color: #ccfbf1; }
+    .card-chip.mastered { background: rgba(16, 185, 129, 0.28); border-color: #34d399; color: #d1fae5; }
+
+    .card-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 10px;
+      padding: 8px 4px;
+    }
+
+    .visual-frame {
+      width: 112px;
+      height: 112px;
+      border-radius: 28px;
+      display: grid;
+      place-items: center;
+      font-size: 3.4rem;
+      line-height: 1;
+      background:
+        radial-gradient(circle at 28% 24%, rgba(255, 255, 255, 0.3), transparent 55%),
+        linear-gradient(145deg, color-mix(in srgb, var(--unit-color) 42%, #1e293b), rgba(15, 23, 42, 0.75));
+      border: 2px solid rgba(255, 255, 255, 0.28);
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.35), 0 0 24px color-mix(in srgb, var(--unit-color) 28%, transparent);
+      flex-shrink: 0;
+    }
+    .visual-frame.small { width: 72px; height: 72px; font-size: 2.2rem; border-radius: 20px; }
+
+    .card-en {
+      font-family: var(--font-display);
+      font-size: clamp(1.3rem, 3.2vw, 1.85rem);
+      font-weight: 700;
+      line-height: 1.24;
+      color: #ffffff;
+    }
+    .card-en.sentence { font-size: clamp(1.06rem, 2.5vw, 1.32rem); }
+
+    .card-ms {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #fde68a;
+      background: rgba(0, 0, 0, 0.24);
+      padding: 6px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(253, 230, 138, 0.28);
+      max-width: 100%;
+    }
+    html[data-contrast="high"] .card-ms { color: #fde047; border-color: #fde047; background: #000; }
+
+    .card-ar {
+      font-family: var(--font-ar);
+      direction: rtl;
+      unicode-bidi: isolate;
+      font-size: clamp(1.55rem, 4.2vw, 2.3rem);
+      font-weight: 700;
+      line-height: 1.55;
+      color: #ffffff;
+      text-shadow: 0 3px 12px rgba(0, 0, 0, 0.35);
+      padding: 4px 10px;
+    }
+    .card-ar.sentence { font-size: clamp(1.25rem, 3vw, 1.68rem); line-height: 1.65; }
+
+    .card-ans-pill {
+      padding: 6px 14px;
+      border-radius: 12px;
+      background: rgba(16, 185, 129, 0.25);
+      border: 1px solid rgba(52, 211, 153, 0.55);
+      color: #ecfdf5;
+      font-weight: 800;
+      font-size: 0.96rem;
+    }
+
+    .card-audio-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .audio-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 11px;
+      border-radius: 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #fff;
+      transition: transform 0.14s ease, background 0.14s ease;
+    }
+    .audio-btn:hover { background: rgba(255, 255, 255, 0.26); transform: translateY(-1px); }
+    .audio-btn.speaking { background: var(--accent); color: #020617; border-color: var(--accent); animation: pulseSpeak 0.8s ease infinite alternate; }
+    @keyframes pulseSpeak { from { transform: scale(1); } to { transform: scale(1.06); } }
+
+    .card-hint {
+      text-align: center;
+      font-size: 0.72rem;
+      color: var(--text-soft);
+      font-weight: 600;
+    }
+
+    .orbit-deck-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 14px 16px;
+      border-radius: 20px;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+    }
+    .slider-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .slider-row input[type="range"] {
+      flex: 1;
+      accent-color: var(--unit-color);
+      height: 8px;
+      cursor: pointer;
+    }
+    .deck-count {
+      font-size: 0.82rem;
+      font-weight: 800;
+      min-width: 72px;
+      text-align: center;
+      padding: 4px 10px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    /* QUIZ / LISTENING MODE */
+    .quiz-card {
+      max-width: 760px;
+      width: 100%;
+      margin: 0 auto;
+      padding: clamp(18px, 3.5vw, 28px);
+      border-radius: 26px;
+      background: var(--glass-strong);
+      border: 1.5px solid var(--border);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .quiz-stats {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+    .quiz-prompt {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .quiz-question {
+      font-family: var(--font-display);
+      font-size: clamp(1.2rem, 3.2vw, 1.65rem);
+      line-height: 1.3;
+    }
+    .quiz-hint {
+      font-size: 0.9rem;
+      color: #fde68a;
+      font-weight: 600;
+    }
+    .soundwave {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      height: 36px;
+      padding: 0 16px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+    }
+    .soundwave span {
+      width: 5px;
+      height: 12px;
+      border-radius: 999px;
+      background: var(--accent);
+      animation: waveBar 0.9s ease-in-out infinite;
+    }
+    .soundwave span:nth-child(2) { animation-delay: 0.15s; height: 22px; }
+    .soundwave span:nth-child(3) { animation-delay: 0.3s; height: 16px; }
+    .soundwave span:nth-child(4) { animation-delay: 0.45s; height: 26px; }
+    .soundwave span:nth-child(5) { animation-delay: 0.6s; height: 14px; }
+    @keyframes waveBar { 0%, 100% { transform: scaleY(0.5); } 50% { transform: scaleY(1.2); } }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+    }
+    .option-btn {
+      padding: 14px 16px;
+      border-radius: 16px;
+      text-align: left;
+      background: rgba(255, 255, 255, 0.08);
+      border: 2px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+    }
+    .option-btn:hover:not(:disabled) { transform: translateY(-2px); border-color: var(--accent); background: rgba(56, 189, 248, 0.16); }
+    .option-btn:disabled { cursor: default; }
+    .option-key {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      display: grid;
+      place-items: center;
+      background: rgba(255, 255, 255, 0.14);
+      font-size: 0.78rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .option-btn.correct { background: rgba(16, 185, 129, 0.28); border-color: #34d399; color: #ecfdf5; }
+    .option-btn.wrong { background: rgba(239, 68, 68, 0.26); border-color: #f87171; animation: shake 0.35s ease; }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+
+    .feedback-box {
+      padding: 14px 16px;
+      border-radius: 16px;
+      border: 1.5px solid var(--border);
+      background: rgba(15, 23, 42, 0.7);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      text-align: center;
+    }
+    .feedback-box.good { border-color: #34d399; background: rgba(6, 78, 59, 0.6); }
+    .feedback-box.bad { border-color: #f87171; background: rgba(127, 29, 29, 0.55); }
+    .feedback-ar { font-family: var(--font-ar); direction: rtl; font-size: 1.5rem; font-weight: 700; }
+
+    /* LIST EXPLORER */
+    .list-controls {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .search-input {
+      flex: 1 1 220px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--glass-strong);
+      color: var(--text);
+    }
+    .explorer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 10px;
+    }
+    .explorer-item {
+      padding: 13px;
+      border-radius: 18px;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: transform 0.16s ease, border-color 0.16s ease;
+    }
+    .explorer-item:hover { transform: translateY(-2px); border-color: var(--unit-color); }
+    .explorer-item.done { border-color: rgba(52, 211, 153, 0.55); }
+    .ex-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .ex-emoji { font-size: 1.7rem; }
+    .ex-en { font-weight: 800; font-size: 0.96rem; line-height: 1.25; }
+    .ex-ms { font-size: 0.84rem; color: #fde68a; }
+    .ex-ar { font-family: var(--font-ar); direction: rtl; font-size: 1.25rem; font-weight: 700; text-align: right; color: #ccfbf1; }
+    .ex-actions { display: flex; gap: 5px; flex-wrap: wrap; }
+
+    /* UDL ACCESSIBILITY DRAWER */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      background: rgba(2, 6, 23, 0.65);
+      -webkit-backdrop-filter: blur(4px);
+      backdrop-filter: blur(4px);
+      display: none;
+    }
+    .drawer-backdrop.open { display: block; }
+    .udl-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 80;
+      width: min(380px, 92vw);
+      background: rgba(11, 16, 38, 0.96);
+      border-left: 1.5px solid var(--border);
+      padding: 20px;
+      padding-top: max(20px, env(safe-area-inset-top));
+      padding-bottom: max(20px, env(safe-area-inset-bottom));
+      overflow-y: auto;
+      transform: translateX(105%);
+      transition: transform 0.3s cubic-bezier(0.22, 0.88, 0.32, 1);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    html[data-contrast="high"] .udl-drawer { background: #000; border-left: 2px solid #fde047; }
+    .udl-drawer.open { transform: translateX(0); }
+    .drawer-head { display: flex; align-items: center; justify-content: space-between; }
+    .drawer-head h3 { font-family: var(--font-display); font-size: 1.2rem; }
+    .udl-group {
+      padding: 13px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .udl-group label { font-size: 0.84rem; font-weight: 700; color: var(--text-soft); }
+    .seg-row { display: flex; gap: 6px; flex-wrap: wrap; }
+    .seg-btn {
+      flex: 1;
+      min-width: 60px;
+      padding: 7px 9px;
+      border-radius: 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+    }
+    .seg-btn.active { background: var(--accent); color: #020617; border-color: var(--accent); }
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+    .switch {
+      width: 48px;
+      height: 27px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.35);
+      position: relative;
+      transition: background 0.2s ease;
+      flex-shrink: 0;
+    }
+    .switch::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 21px;
+      height: 21px;
+      border-radius: 50%;
+      background: #fff;
+      transition: transform 0.2s ease;
+    }
+    .switch.on { background: var(--good); }
+    .switch.on::after { transform: translateX(21px); }
+
+    /* TOAST */
+    .toast-wrap {
+      position: fixed;
+      bottom: max(18px, env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 110;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+      width: min(440px, 92vw);
+    }
+    .toast {
+      padding: 10px 16px;
+      border-radius: 14px;
+      background: rgba(15, 23, 42, 0.94);
+      border: 1.5px solid var(--accent);
+      color: #fff;
+      font-size: 0.86rem;
+      font-weight: 700;
+      text-align: center;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+      animation: fadeUp 0.25s ease;
+    }
+
+    footer {
+      text-align: center;
+      padding: 10px 16px 18px;
+      font-size: 0.76rem;
+      color: var(--text-soft);
+    }
+
+    @media (max-width: 720px) {
+      .brand-sub { display: none; }
+      .stat-pill .lbl { display: none; }
+      .icon-btn .lbl { display: none; }
+      .orbit-menu-stage { height: 340px; }
+      .orbit-menu-ring, .unit-pod { width: 205px; height: 265px; }
+      .unit-pod-icon { width: 64px; height: 64px; font-size: 2rem; }
+      .visual-frame { width: 92px; height: 92px; font-size: 2.8rem; }
+      .card-orbit-stage { height: 395px; }
+      .orbit-slot { width: min(325px, 88vw); height: 365px; }
+    }
+  </style>
+</head>
+<body>
+  <a href="#mainContent" class="skip-link">Langkau ke kandungan utama</a>
+  <div class="bg-aurora" aria-hidden="true"></div>
+  <canvas id="bgCanvas" aria-hidden="true"></canvas>
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <button class="brand" id="btnHomeLogo" aria-label="Kembali ke Menu Orbit 3D">
+        <div class="brand-orb" aria-hidden="true">🪐</div>
+        <div>
+          <div class="brand-title">Orbita 3D</div>
+          <div class="brand-sub">UDL · EN · AR · BM (800 Kad)</div>
+        </div>
+      </button>
+
+      <div class="topbar-stats">
+        <div class="stat-pill" title="Bintang XP terkumpul"><span>⭐</span> <span id="statXp">0</span> <span class="lbl">XP</span></div>
+        <div class="stat-pill" title="Kad dikuasai"><span>✅</span> <span id="statMastered">0/800</span></div>
+        <div class="stat-pill" title="Rantaian jawapan betul"><span>🔥</span> <span id="statStreak">0</span></div>
+        <button class="icon-btn" id="btnMute" aria-label="Tukar mod bunyi" title="Bunyi / Audio">
+          <span id="muteIcon">🔊</span><span class="lbl">Audio</span>
+        </button>
+        <button class="icon-btn" id="btnBgNext" aria-label="Tukar latar belakang carousel" title="Tukar Latar Carousel">
+          <span>🎨</span><span class="lbl">Latar</span>
+        </button>
+        <button class="icon-btn" id="btnUdl" aria-label="Buka tetapan aksesibiliti UDL" title="Mod Aksesibiliti UDL">
+          <span>♿</span><span class="lbl">UDL</span>
+        </button>
+      </div>
+    </header>
+
+    <main id="mainContent">
+      <!-- HOME VIEW: ORBIT 3D MENU -->
+      <section class="view active" id="homeView" aria-label="Menu Utama Orbit 3D">
+        <div class="hero-copy">
+          <div class="hero-badge">✨ Universal Design for Learning · 8 Unit × 100 Kad Interaktif</div>
+          <h1>Terokai 800 Kad dalam Orbit 3D</h1>
+          <p>Bahasa Inggeris di depan, Bahasa Arab di belakang, lengkap dengan terjemahan Bahasa Melayu, visual sokongan, pelbagai aras kesukaran dan Audio 3 bahasa.</p>
+        </div>
+
+        <div class="bg-carousel-bar" role="group" aria-label="Carousel Latar Belakang">
+          <button class="bg-dot active" data-theme="aurora">🌌 Aurora</button>
+          <button class="bg-dot" data-theme="pelangi">🌈 Pelangi</button>
+          <button class="bg-dot" data-theme="zamrud">🌿 Zamrud</button>
+          <button class="bg-dot" data-theme="senja">🌅 Senja</button>
+          <button class="bg-dot" data-theme="taman">🌙 Taman</button>
+        </div>
+
+        <div class="orbit-menu-stage" id="orbitMenuStage" aria-label="Menu Orbit 3D 8 Unit. Seret kiri atau kanan untuk memutar.">
+          <div class="orbit-ring-glow" aria-hidden="true"></div>
+          <div class="orbit-menu-ring" id="orbitMenuRing"></div>
+        </div>
+
+        <div class="orbit-controls">
+          <button class="btn" id="btnMenuPrev" aria-label="Unit sebelumnya">◀ Putar Kiri</button>
+          <button class="btn" id="btnMenuAuto" aria-pressed="false">🔄 Auto-Orbit</button>
+          <button class="btn btn-primary" id="btnMenuOpen">🚀 Mula Unit Ini</button>
+          <button class="btn" id="btnMenuNext" aria-label="Unit seterusnya">Putar Kanan ▶</button>
+        </div>
+
+        <div class="spotlight-panel" id="spotlightPanel">
+          <div class="spotlight-info">
+            <div class="spotlight-icon" id="spotIcon">🍎</div>
+            <div>
+              <h2 id="spotTitle">Unit 1: Gambar Asas Bahasa Inggeris</h2>
+              <p id="spotDesc">100 gambar asas harian dengan Bahasa Inggeris, Bahasa Arab & terjemahan Bahasa Melayu.</p>
+            </div>
+          </div>
+          <div class="spotlight-actions">
+            <button class="btn btn-primary" id="btnSpotCards">🃏 Orbit Flashcard</button>
+            <button class="btn btn-warn" id="btnSpotQuiz">🎮 Kuiz</button>
+            <button class="btn btn-success" id="btnSpotListen">🎧 Dengar & Teka</button>
+          </div>
+        </div>
+
+        <div class="section-label">
+          <span>📋 Pilih Pantas Semua 8 Unit (Aksesibiliti)</span>
+          <span id="overallProgLabel">Kemajuan Keseluruhan: 0%</span>
+        </div>
+        <div class="quick-grid" id="quickUnitGrid"></div>
+      </section>
+
+      <!-- UNIT WORKSPACE VIEW -->
+      <section class="view" id="unitView" aria-label="Ruang Pembelajaran Unit">
+        <div class="ws-header">
+          <div class="ws-title-group">
+            <button class="btn btn-sm" id="btnBackHome" aria-label="Kembali ke Menu Utama">← Menu</button>
+            <div class="ws-unit-badge" id="wsUnitIcon">🍎</div>
+            <div>
+              <h2 id="wsUnitTitle">Unit 1</h2>
+              <p id="wsUnitSub">100 kad interaktif</p>
+            </div>
+          </div>
+
+          <div class="mode-tabs" role="tablist" aria-label="Mod pembelajaran">
+            <button class="tab-btn active" role="tab" data-mode="orbit">🃏 Orbit Flashcard</button>
+            <button class="tab-btn" role="tab" data-mode="quiz">🎮 Kuiz</button>
+            <button class="tab-btn" role="tab" data-mode="listen">🎧 Dengar & Teka</button>
+            <button class="tab-btn" role="tab" data-mode="list">📚 Senarai 100</button>
+          </div>
+        </div>
+
+        <div class="ws-toolbar">
+          <div class="diff-pills" role="group" aria-label="Pilih aras kesukaran">
+            <button class="pill-btn active" data-diff="all">Semua (100)</button>
+            <button class="pill-btn" data-diff="easy">🟢 Mudah (1–20)</button>
+            <button class="pill-btn" data-diff="med">🟡 Sederhana (21–60)</button>
+            <button class="pill-btn" data-diff="hard">🔴 Mencabar (61–100)</button>
+          </div>
+
+          <div class="ws-progress-pill">
+            <div class="progress-bar"><div class="progress-fill" id="wsProgressFill" style="width:0%"></div></div>
+            <span id="wsProgressText">0/100</span>
+          </div>
+        </div>
+
+        <!-- MODE: ORBIT 3D FLASHCARD -->
+        <div class="mode-panel active" id="panelOrbit">
+          <div class="card-orbit-stage" id="cardOrbitStage" aria-label="Orbit 3D Flashcard Carousel">
+            <div class="card-orbit-floor" aria-hidden="true"></div>
+          </div>
+
+          <div class="orbit-deck-bar">
+            <div class="orbit-controls">
+              <button class="btn" id="btnCardPrev" aria-label="Kad sebelumnya">◀ Sebelum</button>
+              <button class="btn btn-primary" id="btnCardFlip">🔄 Pusing Kad (Depan/Belakang)</button>
+              <button class="btn btn-success" id="btnCardMaster">✓ Tandakan Faham</button>
+              <button class="btn" id="btnCardNext" aria-label="Kad seterusnya">Seterus ▶</button>
+            </div>
+
+            <div class="orbit-controls">
+              <button class="btn btn-sm" id="btnCardAutoTour" aria-pressed="false">▶️ Auto-Jelajah & Baca</button>
+              <button class="btn btn-sm" id="btnCardShuffle">🔀 Rawak</button>
+              <button class="btn btn-sm" id="btnCardReadAll">🔊 Baca EN → AR → BM</button>
+            </div>
+
+            <div class="slider-row">
+              <span style="font-size:0.78rem;font-weight:700;color:var(--text-soft)">Lompat #</span>
+              <input type="range" id="cardSlider" min="0" max="99" value="0" aria-label="Pilih nombor kad" />
+              <div class="deck-count" id="deckCount">1 / 100</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- MODE: QUIZ -->
+        <div class="mode-panel" id="panelQuiz">
+          <div class="quiz-card">
+            <div class="quiz-stats">
+              <span id="qStatNum">Soalan 1</span>
+              <span id="qStatDiff" class="card-chip">Aras: Semua</span>
+              <span id="qStatScore">Skor: 0 / 0</span>
+              <span id="qStatStreak">🔥 0</span>
+            </div>
+
+            <div class="quiz-prompt">
+              <div class="visual-frame" id="qEmoji">🍎</div>
+              <div class="quiz-question" id="qText">Pilih jawapan yang betul</div>
+              <div class="quiz-hint" id="qHint"></div>
+              <div class="card-audio-row">
+                <button class="audio-btn" id="qBtnAudioEn">🔊 Dengar EN</button>
+                <button class="audio-btn" id="qBtnAudioMs">🔊 Dengar BM</button>
+                <button class="audio-btn" id="qBtnAudioAr">🔊 Dengar AR</button>
+                <button class="audio-btn" id="qBtnHint">💡 Tunjuk Petunjuk</button>
+              </div>
+            </div>
+
+            <div class="options-grid" id="qOptions"></div>
+            <div id="qFeedback"></div>
+
+            <div class="orbit-controls">
+              <button class="btn btn-primary" id="qBtnNext" style="display:none">Soalan Seterusnya ▶</button>
+              <button class="btn btn-sm" id="qBtnReset">🔄 Mula Semula Skor</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- MODE: LISTEN & GUESS -->
+        <div class="mode-panel" id="panelListen">
+          <div class="quiz-card">
+            <div class="quiz-stats">
+              <span id="lStatNum">Cabaran Audio 1</span>
+              <span class="card-chip" id="lLangBadge">Bahasa: Inggeris (EN)</span>
+              <span id="lStatScore">Skor: 0 / 0</span>
+              <button class="btn btn-sm" id="lToggleLang">🌐 Tukar ke Audio Arab</button>
+            </div>
+
+            <div class="quiz-prompt">
+              <div class="soundwave" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+              <div class="quiz-question">Dengar sebutan dan pilih jawapan yang sepadan!</div>
+              <div class="card-audio-row">
+                <button class="btn btn-primary" id="lBtnPlay">🔊 Mainkan Audio</button>
+                <button class="btn btn-sm" id="lBtnSlow">🐢 Perlahan (0.65×)</button>
+              </div>
+              <div class="quiz-hint" id="lHint">Tip: Tekan kekunci 1–4 untuk memilih dengan pantas.</div>
+            </div>
+
+            <div class="options-grid" id="lOptions"></div>
+            <div id="lFeedback"></div>
+
+            <div class="orbit-controls">
+              <button class="btn btn-primary" id="lBtnNext" style="display:none">Cabaran Seterusnya ▶</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- MODE: LIST 100 -->
+        <div class="mode-panel" id="panelList">
+          <div class="list-controls">
+            <input type="search" class="search-input" id="listSearch" placeholder="Cari English, Melayu atau Arab..." aria-label="Cari kad dalam unit ini" />
+            <select class="search-input" id="listFilter" style="flex:0 0 180px" aria-label="Tapis status penguasaan">
+              <option value="all">Semua Kad</option>
+              <option value="todo">Belum Faham</option>
+              <option value="done">Sudah Dikuasai</option>
+            </select>
+          </div>
+          <div class="explorer-grid" id="explorerGrid"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      Orbita 3D · Direka berasaskan prinsip <strong>Universal Design for Learning (UDL)</strong> · Sedia untuk GitHub Pages (Satu Fail <code>index.html</code>)
+    </footer>
+  </div>
+
+  <!-- UDL ACCESSIBILITY DRAWER -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="udl-drawer" id="udlDrawer" aria-label="Tetapan Aksesibiliti UDL" aria-hidden="true">
+    <div class="drawer-head">
+      <h3>♿ Mod Aksesibiliti UDL</h3>
+      <button class="icon-btn" id="btnCloseUdl" aria-label="Tutup panel">✕</button>
+    </div>
+
+    <div class="udl-group">
+      <label>Saiz Teks (Visual Sokongan)</label>
+      <div class="seg-row" data-setting="font">
+        <button class="seg-btn" data-val="small">Kecil</button>
+        <button class="seg-btn active" data-val="normal">Biasa</button>
+        <button class="seg-btn" data-val="large">Besar</button>
+        <button class="seg-btn" data-val="xlarge">XL</button>
+      </div>
+    </div>
+
+    <div class="udl-group">
+      <label>Kelajuan Bacaan Audio</label>
+      <div class="seg-row" data-setting="rate">
+        <button class="seg-btn" data-val="0.7">0.7× Perlahan</button>
+        <button class="seg-btn active" data-val="0.9">0.9× Normal</button>
+        <button class="seg-btn" data-val="1.15">1.15× Pantas</button>
+      </div>
+    </div>
+
+    <div class="udl-group">
+      <div class="toggle-row"><span>Kontras Tinggi (High Contrast)</span><button class="switch" data-toggle="contrast" role="switch" aria-checked="false"></button></div>
+      <div class="toggle-row"><span>Fon Mesra Disleksia</span><button class="switch" data-toggle="dyslexia" role="switch" aria-checked="false"></button></div>
+      <div class="toggle-row"><span>Kurangkan Animasi</span><button class="switch" data-toggle="reducedMotion" role="switch" aria-checked="false"></button></div>
+      <div class="toggle-row"><span>Auto-Tukar Latar Carousel</span><button class="switch on" data-toggle="autoBg" role="switch" aria-checked="true"></button></div>
+    </div>
+
+    <div class="udl-group">
+      <div class="toggle-row"><span>Papar Terjemahan BM (Depan)</span><button class="switch on" data-toggle="showMsFront" role="switch" aria-checked="true"></button></div>
+      <div class="toggle-row"><span>Papar Rujukan EN (Belakang)</span><button class="switch on" data-toggle="showEnBack" role="switch" aria-checked="true"></button></div>
+      <div class="toggle-row"><span>Audio Auto-Baca bila Tukar/Pusing</span><button class="switch" data-toggle="autoRead" role="switch" aria-checked="false"></button></div>
+    </div>
+
+    <div class="udl-group">
+      <label>Status Suara Pelayar (Web Speech)</label>
+      <div id="voiceInfo" style="font-size:0.78rem;color:var(--text-soft);line-height:1.45;">Memeriksa suara...</div>
+      <button class="btn btn-sm" id="btnTestVoices">🔊 Uji Suara EN · AR · BM</button>
+    </div>
+
+    <div class="udl-group">
+      <label>Kemajuan Tersimpan (LocalStorage)</label>
+      <button class="btn btn-sm" id="btnResetProgress" style="border-color:var(--bad);color:#fecaca;">🗑️ Set Semula Semua Kemajuan</button>
+    </div>
+  </aside>
+
+  <div class="toast-wrap" id="toastWrap" aria-live="polite" aria-atomic="true"></div>
+
+  <script>
+  (() => {
+    "use strict";
+
+    /* ============================================================
+       1. UNIT METADATA (8 UNITS × 100 ITEMS = 800 ITEMS)
+       ============================================================ */
+    const THEMES = ["aurora", "pelangi", "zamrud", "senja", "taman"];
+
+    const UNIT_META = [
+      { id: 1, key: "u1", short: "Gambar Asas", title: "Unit 1: 100 Gambar Asas Bahasa Inggeris", desc: "Orbit flashcard bergambar: depan Bahasa Inggeris, belakang Bahasa Arab & terjemahan Bahasa Melayu.", icon: "🍎", color: "#38bdf8", theme: "aurora", type: "word" },
+      { id: 2, key: "u2", short: "Perkataan Asas", title: "Unit 2: 100 Perkataan Asas Bahasa Inggeris", desc: "Warna, nombor, kata kerja, kata sifat & kata asas bergambar lengkap EN · AR · BM.", icon: "🌈", color: "#a855f7", theme: "pelangi", type: "word" },
+      { id: 3, key: "u3", short: "Tubuh Badan", title: "Unit 3: 100 Perbualan Tubuh Badan", desc: "Perbualan harian tentang anggota badan, kebersihan, deria & kesihatan bergambar.", icon: "🧍", color: "#2dd4bf", theme: "zamrud", type: "sentence" },
+      { id: 4, key: "u4", short: "Keluarga", title: "Unit 4: 100 Perbualan Keluarga", desc: "Ungkapan mesra bersama ibu, ayah, datuk, nenek & adik-beradik bergambar.", icon: "👨‍👩‍👧‍👦", color: "#f472b6", theme: "senja", type: "sentence" },
+      { id: 5, key: "u5", short: "Bersama Kawan", title: "Unit 5: 100 Perbualan Bersama Kawan", desc: "Perbualan sopan, bermain, berkongsi, meminta maaf & belajar bersama rakan.", icon: "🤝", color: "#fbbf24", theme: "taman", type: "sentence" },
+      { id: 6, key: "u6", short: "Pets / Haiwan", title: "Unit 6: 100 Perbualan Pets & Haiwan", desc: "Perbualan menarik tentang haiwan peliharaan, haiwan ternakan & hidupan liar.", icon: "🐾", color: "#34d399", theme: "zamrud", type: "sentence" },
+      { id: 7, key: "u7", short: "Latihan Bergambar", title: "Unit 7: 100 Latihan Asas Bergambar", desc: "100 soalan latihan asas bergambar (EN → AR & BM) dalam mod Flashcard & Kuiz.", icon: "🧩", color: "#60a5fa", theme: "pelangi", type: "quiz" },
+      { id: 8, key: "u8", short: "Latihan EN", title: "Unit 8: 100 Latihan Bahasa Inggeris", desc: "Tatabahasa, kata lawan, kata sendi, ejaan & ayat harian lengkap EN · AR · BM.", icon: "🏆", color: "#fb923c", theme: "senja", type: "quiz" }
+    ];
+
+    /* ============================================================
+       2. DATASET: 800 GENUINE TRILINGUAL ITEMS (EN · BM · AR)
+       Format U1–U6: [en, ms, ar, emoji]
+       Format U7–U8: [questionEn, answerEn, "Soalan BM → Jawapan BM", ar, emoji]
+       ============================================================ */
+    const DATA = {
+      u1: [
+        // 1-10 Fruits
+        ["Apple","Epal","تُفَّاحَة","🍎"],["Banana","Pisang","مَوْزَة","🍌"],["Orange","Oren","بُرْتُقَالَة","🍊"],["Mango","Mangga","مَانْجُو","🥭"],["Grape","Anggur","عِنَب","🍇"],
+        ["Watermelon","Tembikai","بِطِّيخ","🍉"],["Strawberry","Strawberi","فَرَاوْلَة","🍓"],["Pineapple","Nanas","أَنَانَاس","🍍"],["Pear","Pir","كُمَّثْرَى","🍐"],["Cherry","Ceri","كَرَز","🍒"],
+        // 11-20 Food & Drinks
+        ["Lemon","Lemon","لَيْمُون","🍋"],["Coconut","Kelapa","جَوْزُ الْهِنْد","🥥"],["Bread","Roti","خُبْز","🍞"],["Rice","Nasi","أُرْز","🍚"],["Egg","Telur","بَيْضَة","🥚"],
+        ["Milk","Susu","حَلِيب","🥛"],["Water","Air","مَاء","💧"],["Cake","Kek","كَعْكَة","🎂"],["Cheese","Keju","جُبْن","🧀"],["Honey","Madu","عَسَل","🍯"],
+        // 21-30 Animals
+        ["Cat","Kucing","قِطَّة","🐱"],["Dog","Anjing","كَلْب","🐶"],["Bird","Burung","طَائِر","🐦"],["Fish","Ikan","سَمَكَة","🐟"],["Rabbit","Arnab","أَرْنَب","🐰"],
+        ["Cow","Lembu","بَقَرَة","🐄"],["Goat","Kambing","مَاعِز","🐐"],["Horse","Kuda","حِصَان","🐴"],["Sheep","Biri-biri","خَرُوف","🐑"],["Chicken","Ayam","دَجَاجَة","🐔"],
+        // 31-40 More Animals
+        ["Duck","Itik","بَطَّة","🦆"],["Lion","Singa","أَسَد","🦁"],["Tiger","Harimau","نَمِر","🐯"],["Elephant","Gajah","فِيل","🐘"],["Monkey","Monyet","قِرْد","🐒"],
+        ["Bear","Beruang","دُبّ","🐻"],["Frog","Katak","ضِفْدَع","🐸"],["Turtle","Penyu / Kura-kura","سُلَحْفَاة","🐢"],["Butterfly","Rama-rama","فَرَاشَة","🦋"],["Bee","Lebah","نَحْلَة","🐝"],
+        // 41-50 Nature
+        ["Sun","Matahari","شَمْس","☀️"],["Moon","Bulan","قَمَر","🌙"],["Star","Bintang","نَجْمَة","⭐"],["Cloud","Awan","سَحَابَة","☁️"],["Rain","Hujan","مَطَر","🌧️"],
+        ["Rainbow","Pelangi","قَوْسُ قُزَح","🌈"],["Tree","Pokok","شَجَرَة","🌳"],["Flower","Bunga","زَهْرَة","🌸"],["Leaf","Daun","وَرَقَة","🍃"],["Mountain","Gunung","جَبَل","⛰️"],
+        // 51-60 Vehicles & Places
+        ["River","Sungai","نَهْر","🏞️"],["Sea","Laut","بَحْر","🌊"],["Fire","Api","نَار","🔥"],["Car","Kereta","سَيَّارَة","🚗"],["Bus","Bas","حَافِلَة","🚌"],
+        ["Bicycle","Basikal","دَرَّاجَة","🚲"],["Train","Kereta api","قِطَار","🚆"],["Airplane","Kapal terbang","طَائِرَة","✈️"],["Boat","Bot / Perahu","قَارِب","⛵"],["Rocket","Roket","صَارُوخ","🚀"],
+        // 61-70 School & Study
+        ["Book","Buku","كِتَاب","📘"],["Pencil","Pensel","قَلَمُ رَصَاص","✏️"],["Pen","Pen","قَلَمُ حِبْر","🖊️"],["Ruler","Pembaris","مِسْطَرَة","📏"],["Scissors","Gunting","مِقَصّ","✂️"],
+        ["Bag","Beg","حَقِيبَة","🎒"],["Desk","Meja belajar","مَكْتَب","🪑"],["Globe","Glob dunia","كُرَةٌ أَرْضِيَّة","🌍"],["Paint","Cat lukis","طِلَاء","🎨"],["Bell","Loceng","جَرَس","🔔"],
+        // 71-80 Home & Daily Items
+        ["House","Rumah","بَيْت","🏠"],["Door","Pintu","بَاب","🚪"],["Window","Tingkap","نَافِذَة","🪟"],["Bed","Katil","سَرِير","🛏️"],["Clock","Jam","سَاعَة","⏰"],
+        ["Lamp","Lampu","مِصْبَاح","💡"],["Key","Kunci","مِفْتَاح","🔑"],["Mirror","Cermin","مِرْآة","🪞"],["Phone","Telefon","هَاتِف","📱"],["Camera","Kamera","كَامِيرَا","📷"],
+        // 81-90 Kitchen & Clothes
+        ["Cup","Cawan","كُوب","☕"],["Plate","Pinggan","صَحْن","🍽️"],["Spoon","Sudu","مِلْعَقَة","🥄"],["Fork","Garfu","شَوْكَة","🍴"],["Hat","Topi","قُبَّعَة","🧢"],
+        ["Shirt","Baju","قَمِيص","👕"],["Dress","Gaun","فُسْتَان","👗"],["Shoe","Kasut","حِذَاء","👟"],["Sock","Stoking","جَوْرَب","🧦"],["Umbrella","Payung","مِظَلَّة","☂️"],
+        // 91-100 Body, Toys & Fun
+        ["Glasses","Cermin mata","نَظَّارَة","👓"],["Watch","Jam tangan","سَاعَةُ يَد","⌚"],["Crown","Mahkota","تَاج","👑"],["Ring","Cincin","خَاتَم","💍"],["Ball","Bola","كُرَة","⚽"],
+        ["Balloon","Belon","بَالُون","🎈"],["Gift","Hadiah","هَدِيَّة","🎁"],["Drum","Gendang","طَبْل","🥁"],["Guitar","Gitar","غِيتَار","🎸"],["Kite","Layang-layang","طَائِرَةٌ وَرَقِيَّة","🪁"]
+      ],
+
+      u2: [
+        // 1-12 Colors
+        ["Red","Merah","أَحْمَر","🔴"],["Blue","Biru","أَزْرَق","🔵"],["Green","Hijau","أَخْضَر","🟢"],["Yellow","Kuning","أَصْفَر","🟡"],["Orange","Jingga / Oren","بُرْتُقَالِي","🟠"],["Purple","Ungu","بَنَفْسَجِي","🟣"],
+        ["Pink","Merah jambu","وَرْدِي","🩷"],["Brown","Coklat","بُنِّي","棕色" === "棕色" ? "بُنِّي" : "بُنِّي" && "🟤"],["Black","Hitam","أَسْوَد","⚫"],["White","Putih","أَبْيَض","⚪"],["Gray","Kelabu","رَمَادِي","🩶"],["Gold","Emas","ذَهَبِي","🟡"],
+        // 13-24 Numbers 1-12
+        ["One","Satu","وَاحِد","1️⃣"],["Two","Dua","اِثْنَان","2️⃣"],["Three","Tiga","ثَلَاثَة","3️⃣"],["Four","Empat","أَرْبَعَة","4️⃣"],["Five","Lima","خَمْسَة","5️⃣"],["Six","Enam","سِتَّة","6️⃣"],
+        ["Seven","Tujuh","سَبْعَة","7️⃣"],["Eight","Lapan","ثَمَانِيَة","8️⃣"],["Nine","Sembilan","تِسْعَة","9️⃣"],["Ten","Sepuluh","عَشَرَة","🔟"],["Twenty","Dua puluh","عِشْرُون","2️⃣0️⃣"],["Hundred","Seratus","مِئَة","💯"],
+        // 25-44 Action Verbs
+        ["Eat","Makan","يَأْكُلُ","🍽️"],["Drink","Minum","يَشْرَبُ","🥤"],["Sleep","Tidur","يَنَامُ","😴"],["Wake up","Bangun tidur","يَسْتَيْقِظُ","🌅"],["Walk","Berjalan","يَمْشِي","🚶"],
+        ["Run","Berlari","يَجْرِي","🏃"],["Jump","Melompat","يَقْفِزُ","🤸"],["Sit","Duduk","يَجْلِسُ","🪑"],["Stand","Berdiri","يَقِفُ","🧍"],["Read","Membaca","يَقْرَأُ","📖"],
+        ["Write","Menulis","يَكْتُبُ","✍️"],["Draw","Melukis","يَرْسُمُ","🎨"],["Sing","Menyanyi","يُغَنِّي","🎤"],["Listen","Mendengar","يَسْتَمِعُ","👂"],["Speak","Bercakap","يَتَكَلَّمُ","🗣️"],
+        ["Look","Melihat","يَنْظُرُ","👀"],["Play","Bermain","يَلْعَبُ","🎲"],["Swim","Berenang","يَسْبَحُ","🏊"],["Cook","Memasak","يَطْبُخُ","🍳"],["Clean","Membersihkan","يُنَظِّفُ","🧹"],
+        // 45-54 More Verbs
+        ["Wash","Membasuh","يَغْسِلُ","🧼"],["Open","Membuka","يَفْتَحُ","📂"],["Close","Menutup","يُغْلِقُ","🔒"],["Smile","Tersenyum","يَبْتَسِمُ","😊"],["Laugh","Ketawa","يَضْحَكُ","😄"],
+        ["Cry","Menangis","يَبْكِي","😢"],["Help","Membantu","يُسَاعِدُ","🤝"],["Share","Berkongsi","يُشَارِكُ","🤲"],["Give","Memberi","يُعْطِي","🎁"],["Thank","Berterima kasih","يَشْكُرُ","🙏"],
+        // 55-74 Adjectives
+        ["Big","Besar","كَبِير","🐘"],["Small","Kecil","صَغِير","🐭"],["Tall","Tinggi","طَوِيل","🦒"],["Short","Pendek","قَصِير","📏"],["Fast","Laju","سَرِيع","⚡"],
+        ["Slow","Perlahan","بَطِيء","🐌"],["Hot","Panas","حَارّ","🔥"],["Cold","Sejuk","بَارِد","🧊"],["Happy","Gembira","سَعِيد","😃"],["Sad","Sedih","حَزِين","😔"],
+        ["Clean","Bersih","نَظِيف","✨"],["Dirty","Kotor","وَسِخ","🟤"],["New","Baru","جَدِيد","🆕"],["Old","Lama","قَدِيم","📜"],["Soft","Lembut","نَاعِم","☁️"],
+        ["Hard","Keras","صُلْب","🪨"],["Heavy","Berat","ثَقِيل","🏋️"],["Light","Ringan","خَفِيف","🪶"],["Sweet","Manis","حُلْو","🍬"],["Sour","Masam","حَامِض","🍋"],
+        // 75-86 More Adjectives
+        ["Strong","Kuat","قَوِيّ","💪"],["Brave","Berani","شُجَاع","🦁"],["Kind","Baik hati","لَطِيف","💖"],["Smart","Bijak","ذَكِيّ","🧠"],["Quiet","Senyap","هَادِئ","🤫"],
+        ["Loud","Kuat bunyi","مُرْتَفِع","📢"],["Good","Bagus","جَيِّد","👍"],["Bad","Buruk","سَيِّئ","👎"],["Easy","Mudah","سَهْل","🟢"],["Hard / Difficult","Sukar","صَعْب","🔴"],
+        ["Full","Penuh","مُمْتَلِئ","🥛"],["Empty","Kosong","فَارِغ","🫙"],
+        // 87-100 Time, Space & Everyday Words
+        ["Morning","Pagi","صَبَاح","🌄"],["Afternoon","Tengah hari","ظُهْر","☀️"],["Evening","Petang","مَسَاء","🌆"],["Night","Malam","لَيْل","🌃"],["Today","Hari ini","الْيَوْم","📅"],
+        ["Tomorrow","Esok","غَدًا","⏭️"],["Yesterday","Semalam","أَمْسِ","⏮️"],["Up","Atas","فَوْق","⬆️"],["Down","Bawah","تَحْت","⬇️"],["Left","Kiri","يَسَار","⬅️"],
+        ["Right","Kanan","يَمِين","➡️"],["In","Di dalam","دَاخِل","📥"],["Out","Di luar","خَارِج","📤"],["Hello","Helo / Hai","مَرْحَبًا","👋"]
+      ],
+
+      u3: [
+        // 1-10 Face & Senses
+        ["This is my head.","Ini kepala saya.","هٰذَا رَأْسِي","🗣️"],["I see with my eyes.","Saya melihat dengan mata saya.","أَرَى بِعَيْنَيَّ","👀"],["I hear with my ears.","Saya mendengar dengan telinga saya.","أَسْمَعُ بِأُذُنَيَّ","👂"],["I smell with my nose.","Saya menghidu dengan hidung saya.","أَشُمُّ بِأَنْفِي","👃"],["I taste with my tongue.","Saya merasa dengan lidah saya.","أَتَذَوَّقُ بِلِسَانِي","👅"],
+        ["I speak with my mouth.","Saya bercakap dengan mulut saya.","أَتَكَلَّمُ بِفَمِي","👄"],["My teeth are white and clean.","Gigi saya putih dan bersih.","أَسْنَانِي بَيْضَاءُ وَنَظِيفَة","😁"],["I comb my hair every morning.","Saya menyikat rambut setiap pagi.","أُمَشِّطُ شَعْرِي كُلَّ صَبَاح","💇"],["My cheeks are smiling.","Pipi saya sedang tersenyum.","خَدَّايَ يَبْتَسِمَان","😊"],["My forehead is warm.","Dahi saya rasa suam.","جَبِينِي دَافِئ","🤒"],
+        // 11-20 Hands & Arms
+        ["I wash my hands with soap.","Saya membasuh tangan dengan sabun.","أَغْسِلُ يَدَيَّ بِالصَّابُون","🧼"],["I have ten fingers.","Saya ada sepuluh jari tangan.","لَدَيَّ عَشَرَةُ أَصَابِع","🖐️"],["Raise your right hand.","Angkat tangan kanan kamu.","اِرْفَعْ يَدَكَ الْيُمْنَى","🙋"],["Clap your hands together.","Tepuk tangan kamu bersama-sama.","صَفِّقْ بِيَدَيْكَ","👏"],["My arms are strong.","Lengan saya kuat.","ذِرَاعَايَ قَوِيَّتَان","💪"],
+        ["I bend my elbow.","Saya membengkokkan siku saya.","أَثْنِي مِرْفَقِي","💪"],["Keep your fingernails short.","Pastikan kuku tangan kamu pendek.","حَافِظْ عَلَى أَظَافِرِكَ قَصِيرَة","💅"],["My shoulders feel relaxed.","Bahu saya rasa tenang.","كَتِفَايَ مُرْتَاحَان","🤷"],["Hold the pencil in your hand.","Pegang pensel di tangan kamu.","أَمْسِكِ الْقَلَمَ فِي يَدِكَ","✏️"],["Shake hands politely.","Bersalamlah dengan sopan.","صَافِحْ بِأَدَب","🤝"],
+        // 21-30 Legs & Feet
+        ["I walk with my legs.","Saya berjalan dengan kaki saya.","أَمْشِي بِسَاقَيَّ","🚶"],["I run very fast today.","Saya berlari sangat laju hari ini.","أَجْرِي بِسُرْعَةٍ الْيَوْم","🏃"],["Bend your knees to jump.","Bengkokkan lutut untuk melompat.","اِثْنِ رُكْبَتَيْكَ لِلْقَفْز","🤸"],["My feet are inside my shoes.","Kaki saya di dalam kasut.","قَدَمَايَ دَاخِلَ حِذَائِي","👟"],["I have ten toes.","Saya ada sepuluh jari kaki.","لَدَيَّ عَشَرَةُ أَصَابِعَ فِي الْقَدَم","🦶"],
+        ["Stand up straight.","Berdiri dengan tegak.","قِفْ مُسْتَقِيمًا","🧍"],["My ankles are fine now.","Buku lali saya baik sekarang.","كَاحِلَايَ بِخَيْرٍ الْآن","🦶"],["I kick the ball with my foot.","Saya menendang bola dengan kaki.","أَرْكُلُ الْكُرَةَ بِقَدَمِي","⚽"],["Wipe your feet before entering.","Lap kaki sebelum masuk.","اِمْسَحْ قَدَمَيْكَ قَبْلَ الدُّخُول","🚪"],["Sit down and rest your legs.","Duduk dan rehatkan kaki kamu.","اِجْلِسْ وَأَرِحْ سَاقَيْكَ","🪑"],
+        // 31-40 Torso & Internal
+        ["My heart is beating fast.","Jantung saya berdegup laju.","قَلْبِي يَنْبِضُ بِسُرْعَة","❤️"],["Take a deep breath in.","Tarik nafas dalam-dalam.","خُذْ نَفَسًا عَمِيقًا","🌬️"],["My lungs need fresh air.","Paru-paru saya perlukan udara segar.","رِئَتَايَ تَحْتَاجَانِ هَوَاءً نَقِيًّا","🫁"],["My stomach is full.","Perut saya sudah kenyang.","مَعِدَتِي مُمْتَلِئَة","🍲"],["My stomach feels hungry.","Perut saya rasa lapar.","أَشْعُرُ بِالْجُوع","🍽️"],
+        ["Keep your back straight.","Pastikan belakang badan lurus.","حَافِظْ عَلَى اسْتِقَامَةِ ظَهْرِكَ","🧘"],["Turn your neck gently.","Pusingkan leher dengan lembut.","أَدِرْ عُنُقَكَ بِلُطْف","🙂"],["My chest hurts a little.","Dada saya sakit sedikit.","صَدْرِي يُؤْلِمُنِي قَلِيلًا","😣"],["Drink water for your body.","Minum air untuk tubuh kamu.","اِشْرَبِ الْمَاءَ لِجِسْمِكَ","💧"],["Our body needs healthy food.","Tubuh kita perlukan makanan sihat.","أَجْسَامُنَا تَحْتَاجُ طَعَامًا صِحِّيًّا","🥗"],
+        // 41-50 Hygiene
+        ["Brush your teeth twice a day.","Gosok gigi dua kali sehari.","نَظِّفْ أَسْنَانَكَ مَرَّتَيْنِ يَوْمِيًّا","🪥"],["I take a shower every day.","Saya mandi setiap hari.","أَسْتَحِمُّ كُلَّ يَوْم","🚿"],["Wash your face in the morning.","Basuh muka pada waktu pagi.","اِغْسِلْ وَجْهَكَ صَبَاحًا","💦"],["Dry your body with a towel.","Keringkan badan dengan tuala.","جَفِّفْ جِسْمَكَ بِالْمِنْشَفَة","🛁"],["Cover your mouth when coughing.","Tutup mulut semasa batuk.","غَطِّ فَمَكَ عِنْدَ السُّعَال","😷"],
+        ["Use a tissue when sneezing.","Guna tisu semasa bersin.","اِسْتَخْدِمْ مَنْدِيلًا عِنْدَ الْعُطَاس","🤧"],["Wear clean clothes today.","Pakai baju bersih hari ini.","اِرْتَدِ مَلَابِسَ نَظِيفَة","👕"],["Wash behind your ears.","Basuh di belakang telinga kamu.","اِغْسِلْ خَلْفَ أُذُنَيْكَ","👂"],["Clean your nose carefully.","Bersihkan hidung dengan cermat.","نَظِّفْ أَنْفَكَ بِعِنَايَة","👃"],["Keep your skin healthy.","Jaga kulit kamu agar sihat.","حَافِظْ عَلَى صِحَّةِ بَشَرَتِكَ","🧴"],
+        // 51-60 Health & Feelings
+        ["I feel very healthy today.","Saya rasa sangat sihat hari ini.","أَشْعُرُ بِصِحَّةٍ جَيِّدَةٍ الْيَوْم","😄"],["I have a headache.","Saya sakit kepala.","أُعَانِي مِنْ صُدَاع","🤕"],["My tooth hurts right now.","Gigi saya sakit sekarang.","سِنِّي يُؤْلِمُنِي الْآن","🦷"],["I have a sore throat.","Tekak saya sakit.","حَلْقِي يُؤْلِمُنِي","🤒"],["I feel sleepy now.","Saya rasa mengantuk sekarang.","أَشْعُرُ بِالنُّعَاسِ الْآن","😴"],
+        ["My legs are tired.","Kaki saya penat.","سَاقَايَ مُتْعَبَتَان","😮‍💨"],["I have a cold.","Saya selesema.","أَنَا مُصَابٌ بِالزُّكَام","🤧"],["Let us visit the doctor.","Mari kita jumpa doktor.","لِنَزُرِ الطَّبِيب","👨‍⚕️"],["Put a bandage on your cut.","Tampal pembalut pada luka kamu.","ضَعْ ضِمَادَةً عَلَى جُرْحِكَ","🩹"],["Drink warm milk and rest.","Minum susu suam dan berehat.","اِشْرَبِ الْحَلِيبَ الدَّافِئَ وَاسْتَرِحْ","🥛"],
+        // 61-70 Describing Body
+        ["My eyes are brown.","Mata saya berwarna coklat.","عَيْنَايَ بُنِّيَّتَان","👁️"],["Her hair is long and black.","Rambut dia panjang dan hitam.","شَعْرُهَا طَوِيلٌ وَأَسْوَد","👩"],["His smile is bright.","Senyumannya cerah.","اِبْتِسَامَتُهُ مُشْرِقَة","😁"],["My hands are cold.","Tangan saya sejuk.","يَدَايَ بَارِدَتَان","🥶"],["My face feels hot.","Muka saya rasa panas.","وَجْهِي حَارّ","🥵"],
+        ["I am taller than before.","Saya lebih tinggi daripada dulu.","أَنَا أَطْوَلُ مِنْ قَبْل","📏"],["My lips are dry.","Bibir saya kering.","شَفَتَايَ جَافَّتَان","👄"],["My eyebrows are thick.","Kening saya tebal.","حَاجِبَايَ كَثِيفَان","🤨"],["Close your eyes and count.","Tutup mata kamu dan kira.","أَغْمِضْ عَيْنَيْكَ وَعُدَّ","😌"],["Open your mouth wide.","Buka mulut kamu luas-luas.","اِفْتَحْ فَمَكَ وَاسِعًا","😮"],
+        // 71-80 Exercise & Posture
+        ["Stretch your arms up high.","Regangkan lengan tinggi ke atas.","مُدَّ ذِرَاعَيْكَ عَالِيًا","🙆"],["Touch your toes slowly.","Sentuh jari kaki dengan perlahan.","اِلْمِسْ أَصَابِعَ قَدَمَيْكَ بِبُطْء","🤸"],["Jump five times in a row.","Lompat lima kali berturut-turut.","اِقْفِزْ خَمْسَ مَرَّات","🦘"],["Spin around carefully.","Berpusing dengan berhati-hati.","دُرْ حَوْلَ نَفْسِكَ بِحَذَر","💫"],["Look left and look right.","Pandang kiri dan pandang kanan.","اُنْظُرْ يَسَارًا وَيَمِينًا","↔️"],
+        ["Nod your head for yes.","Angguk kepala untuk ya.","أَوْمِئْ بِرَأْسِكَ لِنَعَم","🙂"],["Shake your head for no.","Geleng kepala untuk tidak.","هُزَّ رَأْسَكَ لِلَا","🙅"],["Point to your nose.","Tunjukkan ke arah hidung kamu.","أَشِرْ إِلَى أَنْفِكَ","👉"],["Point to your chin.","Tunjukkan ke arah dagu kamu.","أَشِرْ إِلَى ذَقْنِكَ","👆"],["Take a break and breathe.","Berehat seketika dan bernafas.","اِسْتَرِحْ وَتَنَفَّس","🧘"],
+        // 81-90 Care & Protection
+        ["Wear a helmet for your head.","Pakai topi keledar untuk kepala.","اِرْتَدِ خُوذَةً لِحِمَايَةِ رَأْسِكَ","🪖"],["Wear glasses in bright sun.","Pakai cermin mata di bawah matahari.","اِرْتَدِ النَّظَّارَةَ الشَّمْسِيَّة","🕶️"],["Do not rub your eyes.","Jangan gosok mata kamu.","لَا تَفْرُكْ عَيْنَيْكَ","👁️"],["Protect your ears from loud noise.","Lindungi telinga daripada bunyi kuat.","اِحْمِ أُذُنَيْكَ مِنَ الضَّجِيج","🎧"],["Wash fruit before eating.","Basuh buah sebelum makan.","اِغْسِلِ الْفَاكِهَةَ قَبْلَ الْأَكْل","🍎"],
+        ["Eat vegetables to grow strong.","Makan sayur agar membesar kuat.","كُلِ الْخُضْرَوَاتِ لِتَنْمُوَ قَوِيًّا","🥦"],["Sleep early for good health.","Tidur awal untuk kesihatan baik.","نَمْ مُبَكِّرًا لِصِحَّةٍ جَيِّدَة","🛏️"],["My body grows every day.","Tubuh saya membesar setiap hari.","جِسْمِي يَنْمُو كُلَّ يَوْم","📈"],["Do not bite your nails.","Jangan gigit kuku kamu.","لَا تَقْضِمْ أَظَافِرَكَ","✋"],["Use soap after playing.","Guna sabun selepas bermain.","اِسْتَخْدِمِ الصَّابُونَ بَعْدَ اللَّعِب","🧼"],
+        // 91-100 Dialogue Q&A
+        ["Where are your ears?","Di manakah telinga kamu?","أَيْنَ أُذُنَاكَ؟","👂"],["How many eyes do you have?","Berapa biji mata kamu ada?","كَمْ عَيْنًا لَدَيْكَ؟","👀"],["Do your hands feel clean?","Adakah tangan kamu rasa bersih?","هَلْ يَدَاكَ نَظِيفَتَان؟","👐"],["Are you feeling well today?","Adakah kamu rasa sihat hari ini?","هَلْ تَشْعُرُ بِخَيْرٍ الْيَوْم؟","😊"],["My knee hurts when I run.","Lutut saya sakit semasa berlari.","رُكْبَتِي تُؤْلِمُنِي عِنْدَ الْجَرْي","🦵"],
+        ["Show me your big smile.","Tunjukkan senyuman besar kamu.","أَرِنِي ابْتِسَامَتَكَ الْكَبِيرَة","😁"],["Wash your wrists too.","Basuh pergelangan tangan juga.","اِغْسِلْ مِعْصَمَيْكَ أَيْضًا","⌚"],["I love my healthy body.","Saya sayang tubuh sihat saya.","أُحِبُّ جِسْمِي الصِّحِّيَّ","💚"],["Thank you for helping me.","Terima kasih kerana menolong saya.","شُكْرًا لِمُسَاعَدَتِي","🙏"],["Good night, rest your body.","Selamat malam, rehatkan badan.","تُصْبِحُ عَلَى خَيْرٍ، أَرِحْ جِسْمَكَ","🌙"]
+      ],
+
+      u4: [
+        // 1-10 Family Members
+        ["This is my family.","Ini keluarga saya.","هٰذِهِ عَائِلَتِي","👨‍👩‍👧‍👦"],["I love my mother.","Saya sayang ibu saya.","أُحِبُّ أُمِّي","👩"],["I love my father.","Saya sayang ayah saya.","أُحِبُّ أَبِي","👨"],["This is my older brother.","Ini abang saya.","هٰذَا أَخِي الْكَبِير","👦"],["This is my older sister.","Ini kakak saya.","هٰذِهِ أُخْتِي الْكَبِيرَة","👧"],
+        ["My baby brother is cute.","Adik lelaki saya comel.","أَخِي الصَّغِيرُ لَطِيف","👶"],["My little sister likes drawing.","Adik perempuan suka melukis.","أُخْتِي الصَّغِيرَةُ تُحِبُّ الرَّسْم","🎨"],["My grandfather tells stories.","Datuk saya bercerita.","جَدِّي يَحْكِي الْقِصَص","👴"],["My grandmother cooks well.","Nenek saya pandai memasak.","جَدَّتِي تَطْبُخُ بِمَهَارَة","👵"],["We are a happy family.","Kami keluarga yang bahagia.","نَحْنُ عَائِلَةٌ سَعِيدَة","❤️"],
+        // 11-20 Extended Family
+        ["My uncle is visiting today.","Bapa saudara melawat hari ini.","عَمِّي يَزُورُنَا الْيَوْم","🧔"],["My aunt brought nice cakes.","Ibu saudara membawa kek sedap.","خَالَتِي أَحْضَرَتْ كَعْكًا لَذِيذًا","🍰"],["My cousin plays with me.","Sepupu saya bermain dengan saya.","اِبْنُ عَمِّي يَلْعَبُ مَعِي","🤸"],["How many people are in your family?","Berapa orang dalam keluarga kamu?","كَمْ عَدَدُ أَفْرَادِ عَائِلَتِكَ؟","🏠"],["We live in a warm home.","Kami tinggal di rumah yang harmoni.","نَعِيشُ فِي بَيْتٍ دَافِئ","🏡"],
+        ["My parents work very hard.","Ibu bapa saya bekerja keras.","وَالِدَايَ يَعْمَلَانِ بِجِدّ","💼"],["Respect your elders always.","Hormati orang tua sentiasa.","اِحْتَرِمِ الْكِبَارَ دَائِمًا","🙏"],["I miss my grandparents.","Saya rindu datuk dan nenek.","أَشْتَاقُ إِلَى جَدِّي وَجَدَّتِي","💌"],["They are my twin brothers.","Mereka ialah abang kembar saya.","هُمَا أَخَوَايَ التَّوْأَم","🧑‍🤝‍🧑"],["Our family is very kind.","Keluarga kami sangat baik hati.","عَائِلَتُنَا لَطِيفَةٌ جِدًّا","💖"],
+        // 21-30 Morning Greetings at Home
+        ["Good morning, Mom.","Selamat pagi, Ibu.","صَبَاحُ الْخَيْرِ يَا أُمِّي","🌅"],["Good morning, Dad.","Selamat pagi, Ayah.","صَبَاحُ الْخَيْرِ يَا أَبِي","☀️"],["Did you sleep well?","Adakah kamu tidur lena?","هَلْ نِمْتَ جَيِّدًا؟","🛏️"],["Breakfast is ready now.","Sarapan sudah siap sekarang.","الْفُطُورُ جَاهِزٌ الْآن","🥞"],["Let us eat breakfast together.","Mari kita sarapan bersama.","لِنَتَنَاوَلِ الْفُطُورَ مَعًا","🍳"],
+        ["Pass me the milk, please.","Tolong hulurkan susu itu.","نَاوِلْنِي الْحَلِيبَ مِنْ فَضْلِكَ","🥛"],["Put on your school uniform.","Pakai pakaian seragam sekolah.","اِرْتَدِ زِيَّكَ الْمَدْرَسِيّ","👕"],["Have a great day at school.","Semoga hari di sekolah menyeronokkan.","أَتَمَنَّى لَكَ يَوْمًا رَائِعًا","🎒"],["Be careful on the road.","Hati-hati di jalan raya.","كُنْ حَذِرًا فِي الطَّرِيق","🚦"],["Goodbye Mom, see you later.","Selamat tinggal Ibu, jumpa nanti.","إِلَى اللِّقَاءِ يَا أُمِّي","👋"],
+        // 31-40 Helping & Chores
+        ["Can I help you, Mom?","Boleh saya bantu, Ibu?","هَلْ يُمْكِنُنِي مُسَاعَدَتُكِ يَا أُمِّي؟","🙋"],["I am cleaning my bedroom.","Saya sedang mengemas bilik tidur.","أَنَا أُنَظِّفُ غُرْفَتِي","🧹"],["Please make your bed.","Tolong kemaskan katil kamu.","رَتِّبْ سَرِيرَكَ مِنْ فَضْلِكَ","🛏️"],["Let us sweep the floor.","Mari kita sapu lantai.","لِنَكْنُسِ الْأَرْضِيَّة","🧹"],["I will wash the dishes.","Saya akan membasuh pinggan.","سَأَغْسِلُ الصُّحُونَ","🍽️"],
+        ["Dad is watering the plants.","Ayah sedang menyiram pokok.","أَبِي يَسْقِي النَّبَاتَات","🪴"],["Fold your clothes neatly.","Lipat baju kamu dengan kemas.","اِطْوِ مَلَابِسَكَ بِإِتْقَان","🧺"],["Take out the trash, please.","Tolong buang sampah itu.","أَخْرِجِ الْقُمَامَةَ مِنْ فَضْلِكَ","🗑️"],["Keep the living room tidy.","Pastikan ruang tamu kemas.","حَافِظْ عَلَى تَرْتِيبِ غُرْفَةِ الْجُلُوس","🛋️"],["Thank you for helping me.","Terima kasih kerana membantu saya.","شُكْرًا عَلَى مُسَاعَدَتِكَ","🙏"],
+        // 41-50 Dinner & Kitchen
+        ["What is for dinner tonight?","Apakah makan malam kita malam ini?","مَاذَا سَنَأْكُلُ عَلَى الْعَشَاءِ؟","🍲"],["Mom is cooking delicious soup.","Ibu sedang memasak sup sedap.","أُمِّي تَطْبُخُ حَسَاءً لَذِيذًا","🥣"],["Help me set the table.","Tolong saya siapkan meja makan.","سَاعِدْنِي فِي تَرْتِيبِ الْمَائِدَة","🍴"],["Please sit down for dinner.","Sila duduk untuk makan malam.","تَفَضَّلْ بِالْجُلُوسِ لِلْعَشَاء","🍽️"],["This rice tastes so good.","Nasi ini sangat sedap.","هٰذَا الْأُرْزُ لَذِيذٌ جِدًّا","🍚"],
+        ["Would you like more water?","Mahu tambah air lagi?","هَلْ تُرِيدُ مَزِيدًا مِنَ الْمَاءِ؟","💧"],["Thank you for the meal.","Terima kasih atas hidangan ini.","شُكْرًا عَلَى الطَّعَام","🙏"],["I am learning to cook.","Saya sedang belajar memasak.","أَنَا أَتَعَلَّمُ الطَّبْخ","👩‍🍳"],["Clear your plate after eating.","Angkat pinggan selepas makan.","اِرْفَعْ صَحْنَكَ بَعْدَ الْأَكْل","🍽️"],["Let us cut some fruit.","Mari kita potong buah-buahan.","لِنَقْطَعْ بَعْضَ الْفَوَاكِه","🍉"],
+        // 51-60 Studying & Guidance
+        ["Dad, can you help with homework?","Ayah, boleh bantu kerja rumah?","أَبِي، هَلْ تُسَاعِدُنِي فِي الْوَاجِبِ؟","📚"],["Show me your school book.","Tunjukkan buku sekolah kamu.","أَرِنِي كِتَابَكَ الْمَدْرَسِيّ","📘"],["You did a great job!","Kamu buat kerja yang sangat bagus!","أَحْسَنْتَ عَمَلًا","🌟"],["I am proud of you.","Saya bangga dengan kamu.","أَنَا فَخُورٌ بِكَ","🏆"],["Try again, you can do it.","Cuba lagi, kamu pasti boleh.","حَاوِلْ مَرَّةً أُخْرَى","💪"],
+        ["Let us read a book together.","Mari membaca buku bersama.","لِنَقْرَأْ كِتَابًا مَعًا","📖"],["Please turn off the TV.","Tolong tutup televisyen itu.","أَغْلِقِ التِّلْفَازَ مِنْ فَضْلِكَ","📺"],["Speak softly inside the house.","Bercakap perlahan di dalam rumah.","تَكَلَّمْ بِهُدُوءٍ دَاخِلَ الْبَيْت","🤫"],["Say please and thank you.","Ucapkan tolong dan terima kasih.","قُلْ مِنْ فَضْلِكَ وَشُكْرًا","💬"],["Always tell the truth.","Sentiasalah bercakap benar.","قُلِ الصِّدْقَ دَائِمًا","✨"],
+        // 61-70 Weekend & Outings
+        ["Where are we going today?","Ke mana kita pergi hari ini?","إِلَى أَيْنَ نَذْهَبُ الْيَوْم؟","🚗"],["Let us visit grandma today.","Mari melawat nenek hari ini.","لِنَزُرْ جَدَّتَنَا الْيَوْم","👵"],["We are going to the park.","Kami akan pergi ke taman.","نَحْنُ ذَاهِبُونَ إِلَى الْحَدِيقَة","🌳"],["Let us take a family photo.","Mari ambil gambar keluarga.","لِنَلْتَقِطْ صُورَةً عَائِلِيَّة","📸"],["Dad is driving the car.","Ayah sedang memandu kereta.","أَبِي يَقُودُ السَّيَّارَة","🚙"],
+        ["Wear your seatbelt safely.","Pakai tali pinggang keledar.","اِرْبِطْ حِزَامَ الْأَمَان","🔒"],["We had a lovely picnic.","Kami berkelah dengan gembira.","قَضَيْنَا نُزْهَةً جَمِيلَة","🧺"],["Let us buy groceries together.","Mari beli barang dapur bersama.","لِنَشْتَرِ الْبَقَالَةَ مَعًا","🛒"],["Sunday is family day.","Hari Ahad ialah hari keluarga.","الْأَحَدُ يَوْمُ الْعَائِلَة","📅"],["I love weekend trips.","Saya suka percutian hujung minggu.","أُحِبُّ رِحْلَاتِ عُطْلَةِ الْأُسْبُوع","🏖️"],
+        // 71-80 Care & Love
+        ["May I hug you, Mom?","Boleh saya peluk Ibu?","هَلْ يُمْكِنُنِي مُعَانَقَتُكِ يَا أُمِّي؟","🤗"],["I am sorry, brother.","Maafkan saya, abang.","أَنَا آسِفٌ يَا أَخِي","😔"],["It is okay, I forgive you.","Tidak mengapa, saya maafkan kamu.","لَا بَأْسَ، سَامَحْتُكَ","💚"],["Thank you for caring for me.","Terima kasih kerana menjaga saya.","شُكْرًا لِرِعَايَتِكَ لِي","💐"],["Share your toys with your sister.","Kongsi mainan dengan adik.","شَارِكْ أَلْعَابَكَ مَعَ أُخْتِكَ","🧸"],
+        ["Do not fight with each other.","Jangan bergaduh sesama sendiri.","لَا تَتَشَاجَرُوا مَعَ بَعْضِكُمْ","✋"],["Grandpa, let me help you walk.","Datuk, biar saya bantu berjalan.","جَدِّي، دَعْنِي أُسَاعِدُكَ","👴"],["Happy birthday, dear sister!","Selamat hari lahir, kakak tersayang!","عِيدُ مِيلَادٍ سَعِيدٍ يَا أُخْتِي","🎂"],["Welcome home, Dad!","Selamat pulang ke rumah, Ayah!","أَهْلًا بِعَوْدَتِكَ يَا أَبِي","🏠"],["How was your day, Mom?","Bagaimana hari Ibu tadi?","كَيْفَ كَانَ يَوْمُكِ يَا أُمِّي؟","☕"],
+        // 81-90 Evening & Bedtime
+        ["Let us watch a movie together.","Mari menonton filem bersama.","لِنُشَاهِدْ فِيلْمًا مَعًا","🎬"],["Put your toys in the box.","Simpan mainan di dalam kotak.","ضَعْ أَلْعَابَكَ فِي الصُّنْدُوق","📦"],["Time to take a bath.","Masa untuk mandi.","حَانَ وَقْتُ الِاسْتِحْمَام","🛁"],["Wear your pajamas now.","Pakai baju tidur sekarang.","اِرْتَدِ مَلَابِسَ النَّوْم","🛌"],["Turn on the night lamp.","Pasang lampu tidur itu.","شَغِّلْ مِصْبَاحَ اللَّيْل","💡"],
+        ["Please tell me a bedtime story.","Tolong bacakan cerita tidur.","اِحْكِ لِي قِصَّةَ قَبْلَ النَّوْم","📕"],["Sweet dreams, everyone.","Mimpi indah, semua.","أَحْلَامًا سَعِيدَةً جَمِيعًا","🌙"],["Good night, Mom and Dad.","Selamat malam, Ibu dan Ayah.","تُصْبِحَانِ عَلَى خَيْر","⭐"],["I feel safe at home.","Saya rasa selamat di rumah.","أَشْعُرُ بِالْأَمَانِ فِي الْبَيْت","🛡️"],["See you tomorrow morning.","Jumpa esok pagi.","أَرَاكَ صَبَاحَ الْغَد","🌅"],
+        // 91-100 Questions & Warm Phrases
+        ["Who is that in the photo?","Siapa di dalam gambar itu?","مَنْ هٰذَا فِي الصُّورَةِ؟","🖼️"],["Where is my older brother?","Di manakah abang saya?","أَيْنَ أَخِي الْكَبِير؟","👦"],["My sister is in the garden.","Kakak ada di taman rumah.","أُخْتِي فِي الْحَدِيقَة","🌷"],["We pray for our family.","Kami berdoa untuk keluarga.","نَدْعُو لِعَائِلَتِنَا","🤲"],["My family supports my dreams.","Keluarga menyokong impian saya.","عَائِلَتِي تَدْعَمُ أَحْلَامِي","🚀"],
+        ["Mom makes the best tea.","Ibu buat teh paling sedap.","أُمِّي تَصْنَعُ أَلَذَّ شَاي","🍵"],["Dad teaches me to ride a bike.","Ayah ajar saya naik basikal.","أَبِي يُعَلِّمُنِي رُكُوبَ الدَّرَّاجَة","🚲"],["I call my grandma every week.","Saya telefon nenek setiap minggu.","أَتَّصِلُ بِجَدَّتِي كُلَّ أُسْبُوع","📞"],["Always be kind to family.","Sentiasa baik terhadap keluarga.","كُنْ لَطِيفًا مَعَ عَائِلَتِكَ","💞"],["Family is our greatest gift.","Keluarga adalah anugerah terbesar.","الْعَائِلَةُ أَعْظَمُ نِعْمَة","🎁"]
+      ],
+
+      u5: [
+        // 1-10 Greetings & Introductions
+        ["Hello, my friend!","Helo, kawan saya!","مَرْحَبًا يَا صَدِيقِي","👋"],["Hi, how are you today?","Hai, apa khabar hari ini?","كَيْفَ حَالُكَ الْيَوْم؟","😊"],["I am fine, thank you.","Saya sihat, terima kasih.","أَنَا بِخَيْرٍ، شُكْرًا","😄"],["What is your name?","Siapakah nama kamu?","مَا اسْمُكَ؟","🙂"],["My name is Amir.","Nama saya Amir.","اِسْمِي أَمِير","🪪"],
+        ["Nice to meet you!","Gembira berkenalan dengan kamu!","تَشَرَّفْتُ بِلِقَائِكَ","🤝"],["Let us be good friends.","Mari kita menjadi kawan baik.","لِنَكُنْ أَصْدِقَاءَ طَيِّبِين","🤗"],["Where are you from?","Kamu berasal dari mana?","مِنْ أَيْنَ أَنْتَ؟","🌍"],["How old are you?","Berapakah umur kamu?","كَمْ عُمْرُكَ؟","🎂"],["Welcome to our class!","Selamat datang ke kelas kami!","أَهْلًا بِكَ فِي صَفِّنَا","🏫"],
+        // 11-20 Playing Together
+        ["Do you want to play?","Mahukah kamu bermain?","هَلْ تُرِيدُ أَنْ تَلْعَبَ؟","🎮"],["Let us play football outside.","Mari main bola sepak di luar.","لِنَلْعَبْ كُرَةَ الْقَدَم","⚽"],["It is your turn now.","Sekarang giliran kamu.","الْآنَ دَوْرُكَ","🎲"],["Wait for me, please.","Tunggu saya sekejap, ya.","اِنْتَظِرْنِي مِنْ فَضْلِكَ","⏳"],["Come join our game!","Mari sertai permainan kami!","تَعَالَ انْضَمَّ إِلَى لُعْبَتِنَا","🎉"],
+        ["That was a fun game!","Permainan tadi sangat seronok!","كَانَتْ لُعْبَةً مُمْتِعَة","🤩"],["Let us run to the tree.","Mari berlari ke pokok itu.","لِنَجْرِ إِلَى الشَّجَرَة","🌳"],["Let us fly a kite.","Mari bermain layang-layang.","لِنُطَيِّرْ طَائِرَةً وَرَقِيَّة","🪁"],["Catch the ball!","Tangkap bola itu!","أَمْسِكِ الْكُرَة","🤾"],["You won the race!","Kamu menang perlumbaan!","فُزْتَ بِالسِّبَاق","🏆"],
+        // 21-30 Sharing & Kindness
+        ["Can I borrow your pencil?","Boleh saya pinjam pensel kamu?","هَلْ أَسْتَعِيرُ قَلَمَكَ؟","✏️"],["Sure, here you go.","Tentu, ini dia.","بِالتَّأْكِيدِ، تَفَضَّلْ","🎁"],["Let us share our snacks.","Mari berkongsi makanan ringan.","لِنَتَشَارَكَ وَجْبَتَنَا","🍪"],["Thank you for sharing.","Terima kasih kerana berkongsi.","شُكْرًا عَلَى الْمُشَارَكَة","🙏"],["You are very welcome.","Sama-sama.","عَفْوًا، بِكُلِّ سُرُور","😊"],
+        ["You are so generous.","Kamu sangat pemurah.","أَنْتَ كَرِيمٌ جِدًّا","💛"],["May I sit next to you?","Boleh saya duduk di sebelah kamu?","هَلْ أَجْلِسُ بِجَانِبِكَ؟","🪑"],["Let me help carry your bag.","Biar saya bantu angkat beg.","دَعْنِي أُسَاعِدُكَ فِي حَمْلِ الْحَقِيبَة","🎒"],["I saved a seat for you.","Saya simpan tempat duduk untuk kamu.","حَجَزْتُ لَكَ مَقْعَدًا","💺"],["Do you need any help?","Adakah kamu perlukan bantuan?","هَلْ تَحْتَاجُ أَيَّ مُسَاعَدَة؟","🆘"],
+        // 31-40 Apologies & Solving Problems
+        ["I am sorry I was late.","Maaf kerana saya lambat.","آسِفٌ عَلَى التَّأَخُّر","⏰"],["Sorry, that was my mistake.","Maaf, itu kesilapan saya.","آسِفٌ، كَانَ ذٰلِكَ خَطَئِي","😔"],["No problem, don't worry.","Tiada masalah, jangan risau.","لَا مُشْكِلَةَ، لَا تَقْلَقْ","😌"],["Let us solve this together.","Mari selesaikan perkara ini bersama.","لِنَحُلَّ هٰذَا مَعًا","🧩"],["I did not mean to hurt you.","Saya tidak sengaja menyakiti kamu.","لَمْ أَقْصِدْ إِيذَاءَكَ","💔"],
+        ["Are you okay, my friend?","Kamu okay tak, kawan?","هَلْ أَنْتَ بِخَيْرٍ يَا صَدِيقِي؟","🩹"],["Please listen to me.","Tolong dengar cakap saya.","اِسْتَمِعْ إِلَيَّ مِنْ فَضْلِكَ","👂"],["Let us take turns fairly.","Mari bergilir dengan adil.","لِنَتَنَاوَبْ بِعَدْل","⚖️"],["Thank you for understanding.","Terima kasih kerana memahami.","شُكْرًا لِتَفَهُّمِكَ","💙"],["Let us shake hands and smile.","Mari bersalam dan tersenyum.","لِنَتَصَافَحْ وَنَبْتَسِم","🤝"],
+        // 41-50 School & Study Together
+        ["Let us study together today.","Mari belajar bersama hari ini.","لِنَدْرُسْ مَعًا الْيَوْم","📚"],["Did you finish your homework?","Sudah siap kerja rumah?","هَلْ أَنْهَيْتَ وَاجِبَكَ؟","📝"],["Can you explain this word?","Boleh terangkan perkataan ini?","هَلْ تَشْرَحُ لِي هٰذِهِ الْكَلِمَة؟","❓"],["Let us go to the library.","Mari pergi ke perpustakaan.","لِنَذْهَبْ إِلَى الْمَكْتَبَة","📖"],["What page are we on?","Kita berada di muka surat berapa?","فِي أَيِّ صَفْحَةٍ نَحْنُ؟","📄"],
+        ["Good luck on the test!","Semoga berjaya dalam ujian!","بِالتَّوْفِيقِ فِي الِاخْتِبَار","🍀"],["Your drawing looks amazing!","Lukisan kamu sangat menakjubkan!","رَسْمُكَ رَائِعٌ جِدًّا","🎨"],["We make a great team!","Kita pasukan yang hebat!","نَحْنُ فَرِيقٌ رَائِع","🤜"],["I learned a lot from you.","Saya belajar banyak daripada kamu.","تَعَلَّمْتُ مِنْكَ كَثِيرًا","💡"],["Let us ask the teacher.","Mari kita tanya cikgu.","لِنَسْأَلِ الْمُعَلِّم","👩‍🏫"],
+        // 51-60 Encouragement & Praise
+        ["You did an awesome job!","Kamu buat kerja yang hebat!","قُمْتَ بِعَمَلٍ رَائِع","🌟"],["Don't give up, keep trying!","Jangan putus asa, teruskan usaha!","لَا تَسْتَسْلِمْ، اِسْتَمِرّ","💪"],["I believe in you.","Saya percaya pada kamu.","أَنَا أُؤْمِنُ بِقُدْرَتِكَ","🚀"],["You are so smart!","Kamu sangat bijak!","أَنْتَ ذَكِيٌّ جِدًّا","🧠"],["That is a great idea!","Itu idea yang sangat bernas!","هٰذِهِ فِكْرَةٌ مُمْتَازَة","💡"],
+        ["You sing really well.","Suara nyanyian kamu sangat merdu.","تُغَنِّي بِشَكْلٍ جَمِيل","🎤"],["I like your new shoes.","Saya suka kasut baharu kamu.","أُعْجِبْتُ بِحِذَائِكَ الْجَدِيد","👟"],["Cheer up, smile again!","Ceria kembali, senyumlah!","اِبْتَهِجْ وَابْتَسِمْ مُجَدَّدًا","😄"],["You are a true friend.","Kamu sahabat sejati.","أَنْتَ صَدِيقٌ حَقِيقِيّ","💎"],["I am glad we are friends.","Saya gembira kita berkawan.","أَنَا سَعِيدٌ بِصَدَاقَتِنَا","🥰"],
+        // 61-70 Invitations & Plans
+        ["Want to eat lunch together?","Mahu makan tengah hari bersama?","هَلْ نَتَنَاوَلُ الْغَدَاءَ مَعًا؟","🍱"],["Let us meet at four o'clock.","Mari berjumpa pukul empat.","لِنَلْتَقِ فِي السَّاعَةِ الرَّابِعَة","🕓"],["Are you free this weekend?","Kamu lapang hujung minggu ini?","هَلْ أَنْتَ مُتَفَرِّغٌ فِي الْعُطْلَة؟","📅"],["Come to my birthday party!","Datanglah ke majlis hari lahir saya!","تَعَالَ إِلَى حَفْلِ مِيلَادِي","🎈"],["Let us ride our bikes.","Mari menunggang basikal bersama.","لِنَرْكَبْ دَرَّاجَاتِنَا","🚲"],
+        ["Let us go to the bookstore.","Mari pergi ke kedai buku.","لِنَذْهَبْ إِلَى الْمَكْتَبَة","📚"],["I will call you tonight.","Saya akan telefon kamu malam ini.","سَأَتَّصِلُ بِكَ اللَّيْلَة","📱"],["Send me a message later.","Hantar mesej kepada saya nanti.","أَرْسِلْ لِي رِسَالَةً لَاحِقًا","💬"],["Let us take a quick break.","Mari rehat sekejap.","لِنَأْخُذْ اِسْتِرَاحَةً قَصِيرَة","☕"],["Would you like some juice?","Mahukah kamu sedikit jus?","هَلْ تُرِيدُ بَعْضَ الْعَصِير؟","🧃"],
+        // 71-80 Interests & Hobbies
+        ["What is your favorite color?","Apakah warna kegemaran kamu?","مَا لَوْنُكَ الْمُفَضَّلُ؟","🌈"],["What is your favorite food?","Apakah makanan kegemaran kamu?","مَا طَعَامُكَ الْمُفَضَّلُ؟","🍜"],["What hobby do you like?","Hobi apa yang kamu suka?","مَا هِوَايَتُكَ الْمُفَضَّلَةُ؟","🎯"],["I love reading storybooks.","Saya suka membaca buku cerita.","أُحِبُّ قِرَاءَةَ الْقِصَص","📘"],["Do you like playing chess?","Adakah kamu suka bermain catur?","هَلْ تُحِبُّ لَعِبَ الشَّطْرَنْج؟","♟️"],
+        ["What music do you enjoy?","Muzik apa yang kamu suka?","أَيَّ مُوسِيقَى تُحِبُّ؟","🎵"],["Let us watch the sunset.","Mari kita lihat matahari terbenam.","لِنُشَاهِدْ غُرُوبَ الشَّمْس","🌇"],["Have you seen this movie?","Pernah tonton filem ini?","هَلْ شَاهَدْتَ هٰذَا الْفِيلْم؟","🎬"],["Tell me a funny joke!","Ceritakan satu lawak lucu!","أَخْبِرْنِي نُكْتَةً مُضْحِكَة","😂"],["Haha, that is so funny!","Haha, kelakar betul!","هٰذَا مُضْحِكٌ جِدًّا","🤣"],
+        // 81-90 Trust & Respect
+        ["Thank you for listening.","Terima kasih kerana mendengar.","شُكْرًا لِإِصْغَائِكَ","👂"],["I will keep your secret.","Saya akan simpan rahsia kamu.","سَأَحْفَظُ سِرَّكَ","🤫"],["You can count on me.","Kamu boleh bergantung pada saya.","يُمْكِنُكَ الِاعْتِمَادُ عَلَيَّ","🛡️"],["Let us always be honest.","Mari sentiasa bersikap jujur.","لِنَكُنْ صَادِقِينَ دَائِمًا","✨"],["Be kind to everyone.","Bersikap baik terhadap semua.","كُنْ لَطِيفًا مَعَ الْجَمِيع","💖"],
+        ["Never laugh at others.","Jangan mentertawakan orang lain.","لَا تَسْخَرْ مِنَ الْآخَرِين","🚫"],["Let us invite the new student.","Mari ajak murid baharu itu.","لِنَدْعُ الطَّالِبَ الْجَدِيد","🧑‍🎓"],["I am happy for your success.","Saya tumpang gembira atas kejayaanmu.","أَنَا سَعِيدٌ بِنَجَاحِكَ","🎊"],["Thank you for being loyal.","Terima kasih kerana setia.","شُكْرًا لِوَفَائِكَ","🤞"],["Friends help each other grow.","Kawan saling membantu untuk maju.","الْأَصْدِقَاءُ يُسَاعِدُونَ بَعْضَهُم","🌱"],
+        // 91-100 Goodbyes & Warm Notes
+        ["See you tomorrow at school!","Jumpa esok di sekolah!","أَرَاكَ غَدًا فِي الْمَدْرَسَة","🏫"],["Take care on your way home.","Jaga diri dalam perjalanan pulang.","اِعْتَنِ بِنَفْسِكَ فِي الطَّرِيق","🚶"],["Have a safe trip!","Selamat jalan!","رِحْلَةً سَعِيدَةً وَآمِنَة","✈️"],["Call me when you arrive.","Telefon saya bila sudah sampai.","اِتَّصِلْ بِي عِنْدَمَا تَصِل","📞"],["I had a wonderful time today.","Hari ini sangat menyeronokkan.","قَضَيْتُ وَقْتًا رَائِعًا الْيَوْم","☀️"],
+        ["Let us keep in touch.","Mari kita terus berhubung.","لِنَبْقَ عَلَى تَوَاصُل","💌"],["I will miss you, friend.","Saya akan merindui kamu, kawan.","سَأَشْتَاقُ إِلَيْكَ يَا صَدِيقِي","🥹"],["Stay happy and healthy!","Kekal gembira dan sihat!","اِبْقَ سَعِيدًا وَبِصِحَّةٍ جَيِّدَة","💚"],["Good night, see you soon.","Selamat malam, jumpa lagi.","تُصْبِحُ عَلَى خَيْرٍ، إِلَى اللِّقَاء","🌙"],["Bye-bye, my best friend!","Selamat tinggal, sahabat baikku!","وَدَاعًا يَا أَعَزَّ صَدِيق","👋"]
+      ],
+
+      u6: [
+        // 1-10 Cats & Dogs
+        ["Do you have a pet?","Adakah kamu ada haiwan peliharaan?","هَلْ لَدَيْكَ حَيَوَانٌ أَلِيف؟","🐾"],["I have a cute cat.","Saya ada seekor kucing comel.","لَدَيَّ قِطَّةٌ لَطِيفَة","🐱"],["My cat loves to sleep.","Kucing saya suka tidur.","قِطَّتِي تُحِبُّ النَّوْم","😴"],["The kitten is very playful.","Anak kucing sangat suka bermain.","الْقُطَيْطُ مُرِحٌ جِدًّا","🧶"],["The cat says meow.","Kucing berbunyi meow.","الْقِطَّةُ تَمُوءُ","🐱"],
+        ["My dog is very friendly.","Anjing saya sangat mesra.","كَلْبِي وَدُودٌ جِدًّا","🐶"],["Let us walk the dog.","Mari bawa anjing berjalan.","لِنُمَشِّ الْكَلْب","🦮"],["The dog wags its tail.","Anjing menggoyangkan ekornya.","الْكَلْبُ يَهُزُّ ذَيْلَهُ","🐕"],["Good puppy, sit down!","Anak anjing pintar, duduk!","جِرْوٌ مُطِيعٌ، اِجْلِسْ","🐾"],["The dog guards our house.","Anjing menjaga rumah kami.","الْكَلْبُ يَحْرُسُ بَيْتَنَا","🏠"],
+        // 11-20 Rabbits, Birds, Fish & Hamsters
+        ["My rabbit eats fresh carrots.","Arnab saya makan lobak segar.","أَرْنَبِي يَأْكُلُ الْجَزَرَ الطَّازَج","🐰"],["Look at the fluffy bunny!","Lihat arnab berbulu gebu itu!","اُنْظُرْ إِلَى الْأَرْنَبِ النَّاعِم","🐇"],["The rabbit hops very fast.","Arnab melompat sangat laju.","الْأَرْنَبُ يَقْفِزُ بِسُرْعَة","💨"],["I have two goldfish.","Saya ada dua ekor ikan emas.","لَدَيَّ سَمَكَتَانِ ذَهَبِيَّتَان","🐠"],["Clean the fish tank weekly.","Bersihkan akuarium setiap minggu.","نَظِّفْ حَوْضَ السَّمَكِ أُسْبُوعِيًّا","🫧"],
+        ["The bird sings every morning.","Burung berkicau setiap pagi.","الطَّائِرُ يُغَرِّدُ كُلَّ صَبَاح","🐦"],["The parrot can repeat words.","Burung kakak tua boleh meniru kata.","الْبَبَّغَاءُ يُقَلِّدُ الْكَلِمَات","🦜"],["My hamster runs on a wheel.","Hamster saya berlari di roda.","الْهَامْسْتَرُ يَجْرِي فِي الْعَجَلَة","🐹"],["The turtle walks very slowly.","Kura-kura berjalan sangat perlahan.","السُّلَحْفَاةُ تَمْشِي بِبُطْء","🐢"],["Look at its hard shell.","Lihat cengkerangnya yang keras.","اُنْظُرْ إِلَى صَدَفَتِهَا الصُّلْبَة","🛡️"],
+        // 21-30 Caring for Pets
+        ["Feed your pet every day.","Beri makan haiwan setiap hari.","أَطْعِمْ حَيَوَانَكَ كُلَّ يَوْم","🥣"],["Give your pet clean water.","Berikan air bersih kepada haiwan.","أَعْطِ حَيَوَانَكَ مَاءً نَقِيًّا","💧"],["Brush the cat's soft fur.","Sikat bulu kucing yang lembut.","مَشِّطْ فَرْوَ الْقِطَّةِ النَّاعِم","🪮"],["Be gentle with all animals.","Bersikap lembut dengan semua haiwan.","كُنْ لَطِيفًا مَعَ الْحَيَوَانَات","🤲"],["Never hurt a little animal.","Jangan sakiti haiwan kecil.","لَا تُؤْذِ أَيَّ حَيَوَانٍ صَغِير","❤️"],
+        ["Take the pet to the vet.","Bawa haiwan ke doktor haiwan.","خُذِ الْحَيَوَانَ إِلَى الطَّبِيبِ الْبَيْطَرِيّ","🩺"],["Wash your hands after petting.","Basuh tangan selepas menyentuh haiwan.","اِغْسِلْ يَدَيْكَ بَعْدَ مُلَامَسَتِهِ","🧼"],["Animals need love and care.","Haiwan perlukan kasih dan jagaan.","الْحَيَوَانَاتُ تَحْتَاجُ حُبًّا وَرِعَايَة","💖"],["Do not disturb sleeping pets.","Jangan ganggu haiwan yang tidur.","لَا تُزْعِجِ الْحَيَوَانَ النَّائِم","🤫"],["Keep the cage very clean.","Pastikan sangkar sentiasa bersih.","حَافِظْ عَلَى نَظَافَةِ الْقَفَص","✨"],
+        // 31-40 Farm Animals
+        ["The cow gives us milk.","Lembu memberi kita susu.","الْبَقَرَةُ تُعْطِينَا الْحَلِيب","🐄"],["The goat eats green grass.","Kambing makan rumput hijau.","الْمَاعِزُ يَأْكُلُ الْعُشْبَ الْأَخْضَر","🐐"],["Sheep have soft white wool.","Biri-biri ada bulu putih lembut.","الْخَرُوفُ لَهُ صُوفٌ أَبْيَضُ نَاعِم","🐑"],["The horse runs in the field.","Kuda berlari di padang.","الْحِصَانُ يَجْرِي فِي الْحَقْل","🐴"],["The chicken lays an egg.","Ayam bertelur sebiji.","الدَّجَاجَةُ تَبِيضُ بَيْضَة","🐔"],
+        ["The rooster wakes us up.","Ayam jantan mengejutkan kita.","الدِّيكُ يُوقِظُنَا صَبَاحًا","🐓"],["The duck swims in the pond.","Itik berenang di kolam.","الْبَطَّةُ تَسْبَحُ فِي الْبِرْكَة","🦆"],["Ducklings follow their mother.","Anak itik mengikut ibunya.","فِرَاخُ الْبَطِّ تَتْبَعُ أُمَّهَا","🐥"],["The donkey is very strong.","Keldai sangat kuat.","الْحِمَارُ قَوِيٌّ جِدًّا","🫏"],["We visited a lovely farm.","Kami melawat ladang yang cantik.","زُرْنَا مَزْرَعَةً جَمِيلَة","🚜"],
+        // 41-50 Wild & Zoo Animals
+        ["The lion is the jungle king.","Singa ialah raja rimba.","الْأَسَدُ مَلِكُ الْغَابَة","🦁"],["The tiger has orange stripes.","Harimau ada jalur jingga.","النَّمِرُ لَهُ خُطُوطٌ بُرْتُقَالِيَّة","🐯"],["The elephant has a long trunk.","Gajah ada belalai panjang.","الْفِيلُ لَهُ خُرْطُومٌ طَوِيل","🐘"],["The giraffe has a tall neck.","Zirafah ada leher yang panjang.","الزَّرَافَةُ لَهَا عُنُقٌ طَوِيل","🦒"],["Monkeys climb trees easily.","Monyet memanjat pokok dengan mudah.","الْقِرْدُ يَتَسَلَّقُ الشَّجَرَ بِسُهُولَة","🐒"],
+        ["The zebra has black stripes.","Kuda belang ada jalur hitam.","الْحِمَارُ الْوَحْشِيُّ مُخَطَّط","🦓"],["The panda loves eating bamboo.","Panda suka makan buluh.","الْبَانْدَا يَأْكُلُ الْخَيْزُرَان","🐼"],["The bear sleeps in winter.","Beruang tidur pada musim sejuk.","الدُّبُّ يَنَامُ فِي الشِّتَاء","🐻"],["The kangaroo jumps with its baby.","Kanggaru melompat bersama anaknya.","الْكَنْغَرُ يَقْفِزُ مَعَ صَغِيرِهِ","🦘"],["Let us go to the zoo!","Mari kita pergi ke zoo!","لِنَذْهَبْ إِلَى حَدِيقَةِ الْحَيَوَان","🎫"],
+        // 51-60 Sea & Water Animals
+        ["Dolphins are very smart.","Ikan lumba-lumba sangat bijak.","الدُّلْفِينُ ذَكِيٌّ جِدًّا","🐬"],["The whale is the biggest animal.","Paus ialah haiwan terbesar.","الْحُوتُ أَكْبَرُ حَيَوَان","🐋"],["Fish breathe under the water.","Ikan bernafas di dalam air.","السَّمَكُ يَتَنَفَّسُ تَحْتَ الْمَاء","🐟"],["The octopus has eight arms.","Sotong kurita ada lapan lengan.","الْأُخْطُبُوطُ لَهُ ثَمَانِي أَذْرُع","🐙"],["Look at that bright starfish.","Lihat tapak sulaiman yang cerah.","اُنْظُرْ إِلَى نَجْمِ الْبَحْر","⭐"],
+        ["Crabs walk sideways on sand.","Ketam berjalan mengiring di pasir.","السَّرَطَانُ يَمْشِي جَانِبًا","🦀"],["The frog jumps on a lily pad.","Katak melompat atas daun teratai.","الضِّفْدَعُ يَقْفِزُ فِي الْمَاء","🐸"],["Penguins live in cold places.","Penguin tinggal di tempat sejuk.","الْبَطْرِيقُ يَعِيشُ فِي الْبَرْد","🐧"],["The seal claps its flippers.","Anjing laut menepuk siripnya.","الْفُقْمَةُ تُصَفِّقُ بِزَعَانِفِهَا","🦭"],["Protect our clean oceans.","Lindungi lautan kita yang bersih.","اِحْمِ مُحِيطَاتِنَا النَّظِيفَة","🌊"],
+        // 61-70 Insects & Small Creatures
+        ["Bees make sweet honey.","Lebah menghasilkan madu manis.","النَّحْلُ يَصْنَعُ الْعَسَل","🐝"],["Butterflies have colorful wings.","Rama-rama ada sayap berwarna-warni.","الْفَرَاشَةُ لَهَا أَجْنِحَةٌ مُلَوَّنَة","🦋"],["Ants work together as a team.","Semut bekerja dalam pasukan.","النَّمْلُ يَعْمَلُ كَفَرِيق","🐜"],["The ladybug is red and black.","Kumbang kura-kura merah dan hitam.","الدُّعْسُوقَةُ حَمْرَاءُ وَسَوْدَاء","🐞"],["Spiders spin clever webs.","Labah-labah menganyam sarang.","الْعَنْكَبُوتُ يَنْسِجُ شَبَكَة","🕸️"],
+        ["The snail carries its house.","Siput membawa rumahnya.","الْحَلَزُونُ يَحْمِلُ بَيْتَهُ","🐌"],["Fireflies glow in the dark.","Kelip-kelip bercahaya waktu gelap.","الْيَرَاعَةُ تُضِيءُ فِي الظَّلَام","✨"],["Dragonflies fly near ponds.","Pepatung terbang dekat kolam.","الْيَعْسُوبُ يَطِيرُ قُرْبَ الْمَاء","🦟"],["Watch out for mosquitoes.","Hati-hati dengan nyamuk.","اِنْتَبِهْ مِنَ الْبَعُوض","🛡️"],["Even tiny insects matter.","Serangga kecil pun penting.","حَتَّى الْحَشَرَاتُ الصَّغِيرَةُ مُهِمَّة","🌿"],
+        // 71-80 Birds & Habitats
+        ["Birds build nests in trees.","Burung membina sarang di pokok.","الطُّيُورُ تَبْنِي أَعْشَاشَهَا","🪹"],["The eagle flies high above.","Helang terbang tinggi di langit.","النَّسْرُ يَطِيرُ عَالِيًا","🦅"],["Owls stay awake at night.","Burung hantu berjaga waktu malam.","الْبُومَةُ تَسْهَرُ لَيْلًا","🦉"],["The peacock shows bright feathers.","Merak mempamerkan bulu cantik.","الطَّاوُوسُ يُظْهِرُ رِيشَهُ","🦚"],["Flamingos stand on one leg.","Flamingo berdiri dengan satu kaki.","النُّحَامُ يَقِفُ عَلَى سَاقٍ وَاحِدَة","🦩"],
+        ["Camels live in the desert.","Unta tinggal di padang pasir.","الْجَمَلُ يَعِيشُ فِي الصَّحْرَاء","🐪"],["Deer live in green forests.","Rusa tinggal di hutan hijau.","الْغَزَالُ يَعِيشُ فِي الْغَابَة","🦌"],["Foxes have fluffy red tails.","Musang ada ekor merah gebu.","الثَّعْلَبُ لَهُ ذَيْلٌ كَثِيف","🦊"],["Squirrels love collecting nuts.","Tupai suka mengumpul kekeras.","السِّنْجَابُ يَجْمَعُ الْجَوْز","🐿️"],["Bats fly in the night sky.","Kelawar terbang di langit malam.","الْخُفَّاشُ يَطِيرُ لَيْلًا","🦇"],
+        // 81-90 Describing & Conversations
+        ["What is your favorite animal?","Apakah haiwan kegemaran kamu?","مَا حَيَوَانُكَ الْمُفَضَّلُ؟","🤩"],["I like soft fluffy cats.","Saya suka kucing berbulu lembut.","أُحِبُّ الْقِطَطَ النَّاعِمَة","🐱"],["Where is the kitten hiding?","Di mana anak kucing bersembunyi?","أَيْنَ يَخْتَبِئُ الْقُطَيْطُ؟","👀"],["It is under the sofa.","Ia di bawah sofa.","إِنَّهُ تَحْتَ الْأَرِيكَة","🛋️"],["My cat has green eyes.","Kucing saya bermata hijau.","قِطَّتِي عَيْنَاهَا خَضْرَاوَان","💚"],
+        ["What sound does a cow make?","Apakah bunyi lembu?","مَا صَوْتُ الْبَقَرَةِ؟","🐄"],["How fast can a cheetah run?","Berapa laju citah boleh berlari?","كَمْ سُرْعَةُ الْفَهْدِ؟","🐆"],["This puppy is three months old.","Anak anjing ini berusia tiga bulan.","عُمْرُ الْجِرْوِ ثَلَاثَةُ أَشْهُر","🎂"],["My pet makes me smile.","Haiwan peliharaan buat saya tersenyum.","حَيَوَانِي يُسْعِدُنِي","😊"],["Can I pet your rabbit?","Boleh saya usap arnab kamu?","هَلْ يُمْكِنُنِي مَسْحُ أَرْنَبِكَ؟","🐰"],
+        // 91-100 Love & Nature Stewardship
+        ["Look at the kitten stretching!","Lihat anak kucing menggeliat!","اُنْظُرْ إِلَى الْقِطَّةِ تَتَمَدَّد","🐈"],["The cat purrs when happy.","Kucing berdengkur apabila gembira.","الْقِطَّةُ تُخَرْخِرُ عِنْدَ السَّعَادَة","🎶"],["Save the forests for wildlife.","Selamatkan hutan untuk hidupan liar.","اِحْمِ الْغَابَاتِ لِلْحَيَوَانَات","🌲"],["Do not feed zoo animals.","Jangan beri makan haiwan di zoo.","لَا تُطْعِمْ حَيَوَانَاتِ الْحَدِيقَة","🚫"],["My dog loves playing fetch.","Anjing saya suka mengejar bola.","كَلْبِي يُحِبُّ الْعَبَ بِالْكُرَة","🎾"],
+        ["We named our cat Milo.","Kami namakan kucing kami Milo.","سَمَّيْنَا قِطَّتَنَا مِيلُو","🏷️"],["Every animal deserves kindness.","Setiap haiwan layak disayangi.","كُلُّ حَيَوَانٍ يَسْتَحِقُّ الرَّحْمَة","💞"],["What a cute baby elephant!","Comelnya anak gajah itu!","يَا لَهُ مِنْ فِيلٍ صَغِيرٍ لَطِيف","🐘"],["The bird flew back home.","Burung itu terbang pulang.","عَادَ الطَّائِرُ إِلَى عُشِّهِ","🌤️"],["I love learning about animals!","Saya suka belajar tentang haiwan!","أُحِبُّ تَعَلُّمَ عَالَمِ الْحَيَوَان","🌟"]
+      ],
+
+      u7: [
+        // 1-20 Easy Picture Identification
+        ["What red fruit is this?","Apple","Buah merah apakah ini? → Epal","تُفَّاحَة","🍎"],["What yellow fruit is this?","Banana","Buah kuning apakah ini? → Pisang","مَوْزَة","🍌"],["What cute pet says meow?","Cat","Haiwan comel berbunyi meow? → Kucing","قِطَّة","🐱"],["What pet barks happily?","Dog","Haiwan yang menyalak riang? → Anjing","كَلْب","🐶"],["What shines in the daytime sky?","Sun","Apa bersinar pada waktu siang? → Matahari","شَمْس","☀️"],
+        ["What glows in the night sky?","Moon","Apa bercahaya pada waktu malam? → Bulan","قَمَر","🌙"],["What do you read at school?","Book","Apa yang kamu baca di sekolah? → Buku","كِتَاب","📘"],["What do you write with?","Pencil","Apa yang digunakan untuk menulis? → Pensel","قَلَمُ رَصَاص","✏️"],["What animal has long ears?","Rabbit","Haiwan bertelinga panjang? → Arnab","أَرْنَب","🐰"],["What swims in the ocean?","Fish","Apa yang berenang di laut? → Ikan","سَمَكَة","🐟"],
+        ["What keeps you dry in rain?","Umbrella","Apa melindungi kamu dari hujan? → Payung","مِظَلَّة","☂️"],["What do we drink every day?","Water","Apa yang kita minum setiap hari? → Air","مَاء","💧"],["What white drink comes from cows?","Milk","Minuman putih daripada lembu? → Susu","حَلِيب","🥛"],["What vehicle flies in the sky?","Airplane","Kenderaan terbang di langit? → Kapal terbang","طَائِرَة","✈️"],["What vehicle has two wheels?","Bicycle","Kenderaan beroda dua? → Basikal","دَرَّاجَة","🚲"],
+        ["What tells us the time?","Clock","Apa yang menunjukkan masa? → Jam","سَاعَة","⏰"],["What do you wear on your head?","Hat","Apa dipakai di atas kepala? → Topi","قُبَّعَة","🧢"],["What do you wear on your feet?","Shoes","Apa dipakai di kaki? → Kasut","حِذَاء","👟"],["What green plant grows tall?","Tree","Tumbuhan hijau yang tinggi? → Pokok","شَجَرَة","🌳"],["What do you live inside?","House","Tempat kita tinggal? → Rumah","بَيْت","🏠"],
+        // 21-40 Counting & Colors
+        ["Count the stars: ⭐ ⭐","Two","Kira bintang: dua → Dua","اِثْنَان","⭐⭐"],["Count the apples: 🍎 🍎 🍎","Three","Kira epal: tiga → Tiga","ثَلَاثَة","🍎🍎🍎"],["Count the hearts: ❤️ ❤️ ❤️ ❤️","Four","Kira hati: empat → Empat","أَرْبَعَة","❤️❤️❤️❤️"],["Count the bees: 🐝 🐝 🐝 🐝 🐝","Five","Kira lebah: lima → Lima","خَمْسَة","🐝🐝🐝🐝🐝"],["What color is this circle?","Red","Apakah warna bulatan ini? → Merah","أَحْمَر","🔴"],
+        ["What color is this circle?","Blue","Apakah warna bulatan ini? → Biru","أَزْرَق","🔵"],["What color is this leaf?","Green","Apakah warna daun ini? → Hijau","أَخْضَر","🟢"],["What color is this lemon?","Yellow","Apakah warna lemon ini? → Kuning","أَصْفَر","🟡"],["What color is this orange?","Orange","Apakah warna buah oren ini? → Jingga","بُرْتُقَالِي","🟠"],["What color is this grape?","Purple","Apakah warna buah anggur ini? → Ungu","بَنَفْسَجِي","🟣"],
+        ["Count the ducks: 🦆","One","Kira itik: satu → Satu","وَاحِد","🦆"],["What color is snow?","White","Apakah warna salji? → Putih","أَبْيَض","⚪"],["What color is coal?","Black","Apakah warna arang? → Hitam","أَسْوَد","⚫"],["Which fruit is big and green outside?","Watermelon","Buah besar berwarna hijau di luar? → Tembikai","بِطِّيخ","🍉"],["Which animal makes sweet honey?","Bee","Haiwan yang hasilkan madu manis? → Lebah","نَحْلَة","🐝"],
+        ["What appears after rain in sunlight?","Rainbow","Apa muncul selepas hujan? → Pelangi","قَوْسُ قُزَح","🌈"],["What tiny insect has pretty wings?","Butterfly","Serangga kecil bersayap cantik? → Rama-rama","فَرَاشَة","🦋"],["Which bird wakes up the farm?","Rooster","Burung yang kejutkan waktu pagi? → Ayam jantan","دِيك","🐓"],["What sweet food is on a birthday?","Cake","Makanan manis hari lahir? → Kek","كَعْكَة","🎂"],["What do you use to cut paper?","Scissors","Apa digunakan untuk gunting kertas? → Gunting","مِقَصّ","✂️"],
+        // 41-60 Body, Actions & Daily Objects
+        ["Which part helps you see?","Eyes","Anggota untuk melihat? → Mata","عَيْنَان","👀"],["Which part helps you hear?","Ears","Anggota untuk mendengar? → Telinga","أُذُنَان","👂"],["Which part helps you smell?","Nose","Anggota untuk menghidu? → Hidung","أَنْف","👃"],["Which part helps you walk?","Legs","Anggota untuk berjalan? → Kaki","سَاقَان","🦵"],["Which part helps you clap?","Hands","Anggota untuk bertepuk? → Tangan","يَدَان","👏"],
+        ["What do you use to brush teeth?","Toothbrush","Alat untuk menggosok gigi? → Berus gigi","فُرْشَاةُ أَسْنَان","🪥"],["What do you use to wash hands?","Soap","Apa digunakan untuk basuh tangan? → Sabun","صَابُون","🧼"],["What opens a locked door?","Key","Apa membuka pintu berkunci? → Kunci","مِفْتَاح","🔑"],["What do you use to draw lines?","Ruler","Alat untuk melukis garisan? → Pembaris","مِسْطَرَة","📏"],["What do you carry books inside?","Bag","Apa digunakan bawa buku? → Beg","حَقِيبَة","🎒"],
+        ["What do you eat soup with?","Spoon","Apa digunakan untuk makan sup? → Sudu","مِلْعَقَة","🥄"],["What do you serve food on?","Plate","Di atas apa makanan dihidang? → Pinggan","صَحْن","🍽️"],["What do you sleep on at night?","Bed","Tempat tidur waktu malam? → Katil","سَرِير","🛏️"],["What gives light inside a room?","Lamp","Apa beri cahaya dalam bilik? → Lampu","مِصْبَاح","💡"],["What do you look at to see yourself?","Mirror","Apa dilihat untuk lihat wajah? → Cermin","مِرْآة","🪞"],
+        ["What keeps your eyes clear to read?","Glasses","Alat bantu melihat dengan jelas? → Cermin mata","نَظَّارَة","👓"],["What do you kick in football?","Ball","Apa ditendang dalam bola sepak? → Bola","كُرَة","⚽"],["What toy flies on a windy string?","Kite","Mainan terbang dengan tali? → Layang-layang","طَائِرَةٌ وَرَقِيَّة","🪁"],["What musical instrument has strings?","Guitar","Alat muzik bertali? → Gitar","غِيتَار","🎸"],["What flies straight into space?","Rocket","Apa terbang ke angkasa lepas? → Roket","صَارُوخ","🚀"],
+        // 61-80 Animals & Habitats Quiz
+        ["Who is called the king of the jungle?","Lion","Siapa digelar raja rimba? → Singa","أَسَد","🦁"],["Which big animal has a long trunk?","Elephant","Haiwan besar berbelalai panjang? → Gajah","فِيل","🐘"],["Which animal has a very tall neck?","Giraffe","Haiwan berleher sangat panjang? → Zirafah","زَرَافَة","🦒"],["Which animal loves climbing trees for bananas?","Monkey","Haiwan suka panjat pokok? → Monyet","قِرْد","🐒"],["Which animal carries its shell home?","Turtle","Haiwan membawa cengkerang? → Kura-kura","سُلَحْفَاة","🐢"],
+        ["Which animal hops and loves carrots?","Rabbit","Haiwan melompat suka lobak? → Arnab","أَرْنَب","🐰"],["Which animal loves bamboo in China?","Panda","Haiwan yang suka makan buluh? → Panda","بَانْدَا","🐼"],["Which animal lives in the hot desert?","Camel","Haiwan hidup di padang pasir? → Unta","جَمَل","🐪"],["Which bird swims in icy cold snow?","Penguin","Burung berenang di kawasan salji? → Penguin","بَطْرِيق","🐧"],["Which big mammal swims in the sea?","Whale","Mamalia terbesar di laut? → Paus","حُوت","🐋"],
+        ["Which animal has black and white stripes?","Zebra","Haiwan berbelang hitam putih? → Kuda belang","حِمَارٌ وَحْشِيّ","🦓"],["Which green animal jumps near ponds?","Frog","Haiwan hijau melompat di kolam? → Katak","ضِفْدَع","🐸"],["Which animal has orange and black stripes?","Tiger","Haiwan berbelang jingga hitam? → Harimau","نَمِر","🐯"],["Which animal gives us soft white wool?","Sheep","Haiwan yang beri bulu lembut? → Biri-biri","خَرُوف","🐑"],["Which sea creature has eight arms?","Octopus","Haiwan laut berlapan lengan? → Sotong kurita","أُخْطُبُوط","🐙"],
+        ["Which bird sees well in the night?","Owl","Burung yang tajam penglihatan malam? → Burung hantu","بُومَة","🦉"],["Which animal lays eggs for breakfast?","Chicken","Haiwan bertelur untuk sarapan? → Ayam","دَجَاجَة","🐔"],["Which smart animal jumps over waves?","Dolphin","Haiwan bijak melompat di ombak? → Ikan lumba-lumba","دُلْفِين","🐬"],["Which pet repeats what you say?","Parrot","Burung yang meniru percakapan? → Burung kakak tua","بَبَّغَاء","🦜"],["Which insect glows at night?","Firefly","Serangga bercahaya waktu malam? → Kelip-kelip","يَرَاعَة","✨"],
+        // 81-100 Picture Comprehension & Scenarios
+        ["It is hot. I eat something cold and sweet.","Ice cream","Cuaca panas. Saya makan sejuk & manis. → Aiskrim","آيْس كْرِيم","🍦"],["It is raining. I open my ___.","Umbrella","Hari hujan. Saya buka ___. → Payung","مِظَلَّة","🌧️"],["I am thirsty. I drink a glass of ___.","Water","Saya dahaga. Saya minum ___. → Air","مَاء","🥤"],["I am sleepy. I go to ___.","Bed","Saya mengantuk. Saya pergi ke ___. → Katil","سَرِير","😴"],["I see a fire. It is very ___.","Hot","Saya nampak api. Ia sangat ___. → Panas","حَارّ","🔥"],
+        ["I touch ice. It is very ___.","Cold","Saya sentuh ais. Ia sangat ___. → Sejuk","بَارِد","🧊"],["I see a tiny ant. It is ___.","Small","Saya nampak semut. Ia ___. → Kecil","صَغِير","🐜"],["I see a tall mountain. It is ___.","Big","Saya nampak gunung. Ia ___. → Besar","كَبِير","⛰️"],["I take a photo with my ___.","Camera","Saya ambil gambar dengan ___. → Kamera","كَامِيرَا","📷"],["I call my parents with a ___.","Phone","Saya telefon ibu bapa dengan ___. → Telefon","هَاتِف","📱"],
+        ["We bake bread in the kitchen. It smells ___.","Good","Kami bakar roti. Baunya ___. → Sedap/Bagus","جَيِّد","🍞"],["She got a present. She feels ___.","Happy","Dia dapat hadiah. Dia rasa ___. → Gembira","سَعِيد","🎁"],["The balloon floated high into the ___.","Sky","Belon melayang tinggi ke ___. → Langit","سَمَاء","🎈"],["The boat sails across the blue ___.","Sea","Bot belayar merentas ___. → Laut","بَحْر","⛵"],["The train runs fast on the ___.","Track","Kereta api laju di atas ___. → Landasan","سِكَّة","🚆"],
+        ["Students study inside a ___.","School","Murid-murid belajar di dalam ___. → Sekolah","مَدْرَسَة","🏫"],["Flowers bloom beautifully in the ___.","Garden","Bunga mekar cantik di ___. → Taman","حَدِيقَة","🌸"],["The doctor works in a ___.","Hospital","Doktor bekerja di ___. → Hospital","مُسْتَشْفَى","🏥"],["We buy books at the ___.","Bookstore","Kita beli buku di ___. → Kedai buku","مَكْتَبَة","📚"],["Stars twinkle loudly in our ___.","Imagination","Bintang berkelip dalam ___. → Imaginasi","خَيَال","🌌"]
+      ],
+
+      u8: [
+        // 1-20 Opposites (Antonim)
+        ["Opposite of BIG is ___.","Small","Lawan kepada BESAR ialah ___. → Kecil","صَغِير","📏"],["Opposite of HOT is ___.","Cold","Lawan kepada PANAS ialah ___. → Sejuk","بَارِد","🧊"],["Opposite of FAST is ___.","Slow","Lawan kepada LAJU ialah ___. → Perlahan","بَطِيء","🐌"],["Opposite of HAPPY is ___.","Sad","Lawan kepada GEMBIRA ialah ___. → Sedih","حَزِين","😔"],["Opposite of TALL is ___.","Short","Lawan kepada TINGGI ialah ___. → Pendek","قَصِير","📐"],
+        ["Opposite of UP is ___.","Down","Lawan kepada ATAS ialah ___. → Bawah","تَحْت","⬇️"],["Opposite of IN is ___.","Out","Lawan kepada DALAM ialah ___. → Luar","خَارِج","📤"],["Opposite of OPEN is ___.","Close","Lawan kepada BUKA ialah ___. → Tutup","إِغْلَاق","🔒"],["Opposite of DAY is ___.","Night","Lawan kepada SIANG ialah ___. → Malam","لَيْل","🌙"],["Opposite of CLEAN is ___.","Dirty","Lawan kepada BERSIH ialah ___. → Kotor","وَسِخ","🧼"],
+        ["Opposite of NEW is ___.","Old","Lawan kepada BARU ialah ___. → Lama","قَدِيم","📜"],["Opposite of HEAVY is ___.","Light","Lawan kepada BERAT ialah ___. → Ringan","خَفِيف","🪶"],["Opposite of FULL is ___.","Empty","Lawan kepada PENUH ialah ___. → Kosong","فَارِغ","🫙"],["Opposite of LEFT is ___.","Right","Lawan kepada KIRI ialah ___. → Kanan","يَمِين","➡️"],["Opposite of EASY is ___.","Hard","Lawan kepada MUDAH ialah ___. → Sukar","صَعْب","🧩"],
+        ["Opposite of SOFT is ___.","Hard","Lawan kepada LEMBUT ialah ___. → Keras","صُلْب","🪨"],["Opposite of SWEET is ___.","Sour","Lawan kepada MANIS ialah ___. → Masam","حَامِض","🍋"],["Opposite of GOOD is ___.","Bad","Lawan kepada BAGUS ialah ___. → Buruk","سَيِّئ","⚖️"],["Opposite of LOUD is ___.","Quiet","Lawan kepada BISING ialah ___. → Senyap","هَادِئ","🤫"],["Opposite of EARLY is ___.","Late","Lawan kepada AWAL ialah ___. → Lambat","مُتَأَخِّر","⏰"],
+        // 21-40 Verb to Be (am / is / are)
+        ["I ___ a good student.","am","Saya ___ murid yang baik. → ialah","أَكُونُ","🧑‍🎓"],["She ___ my older sister.","is","Dia (P) ___ kakak saya. → ialah","هِيَ","👧"],["He ___ playing football now.","is","Dia (L) ___ bermain bola. → sedang","هُوَ","⚽"],["They ___ my best friends.","are","Mereka ___ kawan baik saya. → ialah","هُمْ","🤝"],["We ___ very happy today.","are","Kami ___ sangat gembira. → berasa","نَحْنُ","😄"],
+        ["You ___ very kind to me.","are","Kamu ___ sangat baik hati. → memang","أَنْتَ","💖"],["It ___ a cute little cat.","is","Ia ___ kucing kecil comel. → ialah","إِنَّهُ","🐱"],["The sky ___ blue and bright.","is","Langit ___ biru dan cerah. → itu","السَّمَاءُ","☀️"],["My shoes ___ clean now.","are","Kasut saya ___ bersih. → kini","أَحْذِيَتِي","👟"],["Apples ___ sweet and healthy.","are","Epal ___ manis dan sihat. → itu","التُّفَّاحُ","🍎"],
+        ["I ___ brushing my teeth.","am","Saya ___ menggosok gigi. → sedang","أَنَا","🪥"],["My mother ___ cooking soup.","is","Ibu saya ___ memasak sup. → sedang","أُمِّي","🍲"],["The birds ___ singing loudly.","are","Burung-burung ___ berkicau. → sedang","الطُّيُورُ","🐦"],["This book ___ very easy.","is","Buku ini ___ sangat mudah. → memang","هٰذَا الْكِتَابُ","📘"],["My hands ___ warm now.","are","Tangan saya ___ suam. → kini","يَدَايَ","👐"],
+        ["___ you ready to start?","Are","___ kamu sudah bersedia? → Adakah","هَلْ أَنْتَ","🚀"],["___ she at home today?","Is","___ dia (P) di rumah? → Adakah","هَلْ هِيَ","🏠"],["I ___ not tired yet.","am","Saya ___ belum penat lagi. → tidak","لَسْتُ","💪"],["The cats ___ sleeping peacefully.","are","Kucing-kucing ___ tidur lena. → sedang","الْقِطَطُ","😴"],["Today ___ a wonderful day.","is","Hari ini ___ hari indah. → ialah","الْيَوْمُ","🌈"],
+        // 41-60 Articles (a / an) & Plurals
+        ["I eat ___ apple every day.","an","Saya makan ___ epal setiap hari. → sebiji","تُفَّاحَةً","🍎"],["She has ___ blue pencil.","a","Dia ada ___ pensel biru. → sebatang","قَلَمًا","✏️"],["We saw ___ elephant at the zoo.","an","Kami nampak ___ gajah. → seekor","فِيلًا","🐘"],["He reads ___ interesting book.","an","Dia baca ___ buku menarik. → sebuah","كِتَابًا","📖"],["I drank ___ glass of milk.","a","Saya minum ___ gelas susu. → se-","كُوبًا","🥛"],
+        ["She opened ___ umbrella.","an","Dia membuka ___ payung. → sekaki","مِظَلَّةً","☂️"],["I saw ___ orange butterfly.","an","Saya nampak ___ rama-rama oren. → seekor","فَرَاشَةً","🦋"],["They live in ___ big house.","a","Mereka tinggal di ___ rumah besar. → sebuah","بَيْتًا","🏠"],["Plural of 'cat' is ___.","cats","Jamak bagi 'cat' ialah ___. → kucing-kucing","قِطَط","🐱"],["Plural of 'book' is ___.","books","Jamak bagi 'book' ialah ___. → buku-buku","كُتُب","📚"],
+        ["Plural of 'box' is ___.","boxes","Jamak bagi 'box' ialah ___. → kotak-kotak","صَنَادِيق","📦"],["Plural of 'child' is ___.","children","Jamak bagi 'child' ialah ___. → kanak-kanak","أَطْفَال","🧒"],["Plural of 'tooth' is ___.","teeth","Jamak bagi 'tooth' ialah ___. → gigi","أَسْنَان","😁"],["Plural of 'foot' is ___.","feet","Jamak bagi 'foot' ialah ___. → kaki","أَقْدَام","🦶"],["Plural of 'mouse' is ___.","mice","Jamak bagi 'mouse' ialah ___. → tikus-tikus","فِئْرَان","🐭"],
+        ["Plural of 'fish' stays ___.","fish","Jamak bagi 'fish' kekal ___. → ikan","أَسْمَاك","🐟"],["He bought two ___ (mango).","mangoes","Dia beli dua biji ___. → mangga","مَانْجُو","🥭"],["She has three ___ (baby).","babies","Dia ada tiga ___. → bayi","رُضَّع","👶"],["Look at those red ___ (bus).","buses","Lihat ___ merah itu. → bas-bas","حَافِلَات","🚌"],["Many ___ (leaf) fall in autumn.","leaves","Banyak ___ gugur. → daun-daun","أَوْرَاق","🍃"],
+        // 61-80 Prepositions & Pronouns
+        ["The cat is ___ the box.","in","Kucing ada ___ dalam kotak. → di","فِي","📦"],["The book is ___ the table.","on","Buku ada ___ atas meja. → di","عَلَى","📘"],["The shoes are ___ the bed.","under","Kasut ada ___ bawah katil. → di","تَحْتَ","👟"],["I go to school ___ bus.","by","Saya ke sekolah ___ bas. → menaiki","بِالْحَافِلَة","🚌"],["Wash your hands ___ eating.","before","Basuh tangan ___ makan. → sebelum","قَبْلَ","🧼"],
+        ["Brush your teeth ___ dinner.","after","Gosok gigi ___ makan malam. → selepas","بَعْدَ","🪥"],["She sits ___ her two friends.","between","Dia duduk ___ dua rakannya. → di antara","بَيْنَ","🧑‍🤝‍🧑"],["Come and sit ___ me.","beside","Datang duduk ___ saya. → di sebelah","بِجَانِب","🪑"],["We wake up ___ the morning.","in","Kami bangun ___ waktu pagi. → pada","فِي","🌅"],["Stars appear ___ night.","at","Bintang muncul ___ waktu malam. → pada","فِي","🌃"],
+        ["___ is my father. He is kind.","He","___ ialah ayah saya. → Dia (L)","هُوَ","👨"],["___ is my mother. She cooks well.","She","___ ialah ibu saya. → Dia (P)","هِيَ","👩"],["___ love our family very much.","We","___ sangat sayang keluarga. → Kami","نَحْنُ","❤️"],["This pencil belongs to me. It is ___.","mine","Pensel ini milik saya. Ia ___. → kepunyaan saya","مِلْكِي","✏️"],["That bag belongs to you. It is ___.","yours","Beg itu milik kamu. Ia ___. → kepunyaan kamu","مِلْكُكَ","🎒"],
+        ["Who is knocking ___ the door?","at","Siapa mengetuk ___ pintu? → di","عَلَى","🚪"],["I give a gift ___ my friend.","to","Saya beri hadiah ___ kawan. → kepada","إِلَى","🎁"],["Wait ___ the park gate.","near","Tunggu ___ pintu pagar taman. → berdekatan","قُرْبَ","🌳"],["The plane flies ___ the clouds.","above","Kapal terbang di ___ awan. → atas","فَوْقَ","✈️"],["Jump ___ the line carefully.","over","Lompat ___ garisan dengan cermat. → melepasi","فَوْقَ","🤸"],
+        // 81-100 Everyday English & Polite Phrases
+        ["Translate 'Selamat pagi'.","Good morning","Terjemahkan 'Selamat pagi'. → Good morning","صَبَاحُ الْخَيْر","🌅"],["Translate 'Terima kasih'.","Thank you","Terjemahkan 'Terima kasih'. → Thank you","شُكْرًا","🙏"],["Translate 'Sama-sama'.","You are welcome","Terjemahkan 'Sama-sama'. → You are welcome","عَفْوًا","😊"],["Translate 'Maafkan saya'.","I am sorry","Terjemahkan 'Maafkan saya'. → I am sorry","أَنَا آسِف","😔"],["Translate 'Selamat malam'.","Good night","Terjemahkan 'Selamat malam'. → Good night","تُصْبِحُ عَلَى خَيْر","🌙"],
+        ["Yesterday I ___ (go) to school.","went","Semalam saya ___ ke sekolah. → pergi","ذَهَبْتُ","🏫"],["Yesterday she ___ (eat) rice.","ate","Semalam dia ___ nasi. → makan","أَكَلَتْ","🍚"],["Yesterday we ___ (play) chess.","played","Semalam kami ___ catur. → bermain","لَعِبْنَا","♟️"],["Tomorrow I ___ (will) study hard.","will","Esok saya ___ belajar rajin. → akan","سَأَدْرُسُ","📚"],["Spell the word: _-P-P-L-E","A","Eja perkataan epal: _-P-P-L-E → A","تُفَّاحَة","🍎"],
+        ["How many days are in a week?","Seven","Berapa hari dalam seminggu? → Tujuh","سَبْعَة","📅"],["What day comes after Monday?","Tuesday","Hari selepas Isnin ialah? → Selasa","الثُّلَاثَاء","🗓️"],["What month starts the year?","January","Bulan pertama dalam tahun? → Januari","يَنَايِر","🎉"],["What season is very snowy?","Winter","Musim manakah banyak salji? → Musim sejuk","شِتَاء","❄️"],["What word means 'boleh saya masuk?'","May I come in?","Frasa 'boleh saya masuk?' → May I come in?","هَلْ أَدْخُلُ؟","🚪"],
+        ["When someone says 'Thank you', reply:","You are welcome","Bila orang kata 'Thank you', jawab: → Sama-sama","عَفْوًا","💬"],["What polite word asks for help?","Please","Kata sopan ketika meminta tolong? → Please","مِنْ فَضْلِكَ","🙏"],["Which word rhymes with 'cat'?","Hat","Perkataan seirama dengan 'cat'? → Hat","قُبَّعَة","🎩"],["Which word rhymes with 'sun'?","Run","Perkataan seirama dengan 'sun'? → Run","يَجْرِي","🏃"],["Complete: Practice makes ___!","perfect","Lengkapkan: Latihan membawa ___! → kesempurnaan","الْإِتْقَان","🏆"]
+      ]
+    };
+
+    // Quick safety normalize so U2 #8 has clean emoji
+    DATA.u2[7] = ["Brown","Coklat","بُنِّي","🟤"];
+
+    /* ============================================================
+       3. PERSISTENT STATE & SETTINGS
+       ============================================================ */
+    const STORAGE_KEY = "orbita3d_udl_v1";
+    const defaultState = {
+      xp: 0,
+      streak: 0,
+      mastered: {}, // { u1: { "0": true, ... } }
+      settings: {
+        theme: "aurora",
+        font: "normal",
+        rate: 0.9,
+        contrast: false,
+        dyslexia: false,
+        reducedMotion: false,
+        autoBg: true,
+        showMsFront: true,
+        showEnBack: true,
+        autoRead: false,
+        muted: false
+      }
+    };
+
+    let state = loadState();
+    let activeUnitIdx = 0; // 0..7
+    let activeMode = "orbit"; // orbit | quiz | listen | list
+    let activeDiff = "all"; // all | easy | med | hard
+    let deckIndices = [];
+    let deckPos = 0;
+    let isFlipped = false;
+    let autoTourTimer = null;
+    let menuAutoTimer = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(defaultState);
+        const parsed = JSON.parse(raw);
+        return {
+          xp: Number(parsed.xp) || 0,
+          streak: Number(parsed.streak) || 0,
+          mastered: parsed.mastered && typeof parsed.mastered === "object" ? parsed.mastered : {},
+          settings: { ...defaultState.settings, ...(parsed.settings || {}) }
+        };
+      } catch {
+        return JSON.parse(JSON.stringify(defaultState));
+      }
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+    }
+
+    function getUnitData(idx = activeUnitIdx) {
+      return DATA[UNIT_META[idx].key];
+    }
+
+    function parseItem(meta, row, rawIdx) {
+      if (meta.type === "quiz") {
+        const [qEn, ansEn, msFull, ar, emoji] = row;
+        const parts = msFull.split("→").map(s => s.trim());
+        return {
+          rawIdx,
+          en: qEn,
+          ansEn,
+          ms: msFull,
+          msHint: parts[0] || msFull,
+          msAns: parts[1] || msFull,
+          ar,
+          emoji,
+          isQuiz: true
+        };
+      }
+      const [en, ms, ar, emoji] = row;
+      return { rawIdx, en, ansEn: en, ms, msHint: ms, msAns: ms, ar, emoji, isQuiz: false };
+    }
+
+    function isMastered(unitKey, rawIdx) {
+      return Boolean(state.mastered[unitKey] && state.mastered[unitKey][rawIdx]);
+    }
+
+    function getUnitMasteredCount(unitKey) {
+      const m = state.mastered[unitKey];
+      return m ? Object.values(m).filter(Boolean).length : 0;
+    }
+
+    function getTotalMasteredCount() {
+      return UNIT_META.reduce((sum, u) => sum + getUnitMasteredCount(u.key), 0);
+    }
+
+    /* ============================================================
+       4. AUDIO ENGINE (WEB SPEECH + WEB AUDIO SFX)
+       ============================================================ */
+    const AudioEngine = (() => {
+      let ctx = null;
+      let voices = [];
+
+      function refreshVoices() {
+        if (!("speechSynthesis" in window)) return;
+        voices = window.speechSynthesis.getVoices() || [];
+        updateVoiceInfo();
+      }
+
+      if ("speechSynthesis" in window) {
+        refreshVoices();
+        window.speechSynthesis.addEventListener("voiceschanged", refreshVoices);
+      }
+
+      function ensureCtx() {
+        if (state.settings.muted) return null;
+        if (!ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) ctx = new AC();
+        }
+        if (ctx && ctx.state === "suspended") ctx.resume().catch(() => {});
+        return ctx;
+      }
+
+      function sfx(type) {
+        const c = ensureCtx();
+        if (!c) return;
+        const now = c.currentTime;
+        const playTone = (freq, start, dur, gainVal = 0.08, wave = "sine") => {
+          const osc = c.createOscillator();
+          const gain = c.createGain();
+          osc.type = wave;
+          osc.frequency.setValueAtTime(freq, now + start);
+          gain.gain.setValueAtTime(0.0001, now + start);
+          gain.gain.exponentialRampToValueAtTime(gainVal, now + start + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + start + dur);
+          osc.connect(gain);
+          gain.connect(c.destination);
+          osc.start(now + start);
+          osc.stop(now + start + dur + 0.02);
+        };
+        if (type === "flip") { playTone(320, 0, 0.08, 0.06, "triangle"); playTone(520, 0.04, 0.09, 0.05, "triangle"); }
+        else if (type === "tick") { playTone(620, 0, 0.05, 0.045, "sine"); }
+        else if (type === "good") { playTone(523.25, 0, 0.12, 0.09); playTone(659.25, 0.09, 0.14, 0.09); playTone(783.99, 0.18, 0.24, 0.1); }
+        else if (type === "bad") { playTone(240, 0, 0.16, 0.08, "sawtooth"); playTone(190, 0.12, 0.22, 0.07, "sawtooth"); }
+        else if (type === "fanfare") { [523, 659, 784, 1046].forEach((f, i) => playTone(f, i * 0.08, 0.28, 0.08, "triangle")); }
+      }
+
+      function pickVoice(lang) {
+        if (!voices.length && "speechSynthesis" in window) voices = window.speechSynthesis.getVoices() || [];
+        const prefs = lang === "en"
+          ? ["en-MY", "en-GB", "en-US", "en-AU"]
+          : lang === "ar"
+            ? ["ar-SA", "ar-AE", "ar-EG", "ar-JO"]
+            : ["ms-MY", "ms-SG", "ms", "id-ID"];
+        for (const p of prefs) {
+          const exact = voices.find(v => v.lang.toLowerCase() === p.toLowerCase());
+          if (exact) return exact;
+        }
+        const short = lang === "ms" ? ["ms", "id"] : [lang];
+        return voices.find(v => short.some(s => v.lang.toLowerCase().startsWith(s))) || null;
+      }
+
+      function speak(text, lang = "en", customRate = null, btnEl = null) {
+        if (state.settings.muted) { toast("Audio sedang dibisukan 🔇"); return Promise.resolve(); }
+        if (!("speechSynthesis" in window)) { toast("Pelayar tidak menyokong bacaan audio automatik."); return Promise.resolve(); }
+
+        // Clean prompt symbols for smoother speech
+        const clean = String(text)
+          .replace(/___+/g, "blank")
+          .replace(/→/g, ". ")
+          .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, "")
+          .trim();
+        if (!clean) return Promise.resolve();
+
+        return new Promise(resolve => {
+          try { window.speechSynthesis.cancel(); } catch {}
+          document.querySelectorAll(".audio-btn.speaking").forEach(b => b.classList.remove("speaking"));
+          if (btnEl) btnEl.classList.add("speaking");
+
+          const u = new SpeechSynthesisUtterance(clean);
+          const v = pickVoice(lang);
+          if (v) { u.voice = v; u.lang = v.lang; }
+          else u.lang = lang === "ar" ? "ar-SA" : lang === "ms" ? "ms-MY" : "en-US";
+          u.rate = customRate || Number(state.settings.rate) || 0.9;
+          u.pitch = 1;
+
+          let done = false;
+          const finish = () => {
+            if (done) return;
+            done = true;
+            if (btnEl) btnEl.classList.remove("speaking");
+            resolve();
+          };
+          u.onend = finish;
+          u.onerror = finish;
+          setTimeout(finish, Math.max(2500, clean.length * 140));
+          try { window.speechSynthesis.speak(u); } catch { finish(); }
+        });
+      }
+
+      async function speakAll(item) {
+        const enText = item.isQuiz ? `${item.en} ${item.ansEn}` : item.en;
+        await speak(enText, "en");
+        if (state.settings.muted) return;
+        await new Promise(r => setTimeout(r, 260));
+        await speak(item.ar, "ar");
+        if (state.settings.muted) return;
+        await new Promise(r => setTimeout(r, 260));
+        await speak(item.isQuiz ? item.msAns : item.ms, "ms");
+      }
+
+      function updateVoiceInfo() {
+        const el = document.getElementById("voiceInfo");
+        if (!el) return;
+        if (!("speechSynthesis" in window)) {
+          el.textContent = "Web Speech API tidak disokong pada pelayar ini.";
+          return;
+        }
+        const enV = pickVoice("en");
+        const arV = pickVoice("ar");
+        const msV = pickVoice("ms");
+        el.innerHTML =
+          `EN: <b>${enV ? enV.name : "Default (en-US)"}</b><br>` +
+          `AR: <b>${arV ? arV.name : "Default (ar-SA)"}</b><br>` +
+          `BM: <b>${msV ? msV.name + (msV.lang.startsWith("id") ? " (Fallback ID)" : "") : "Default (ms-MY)"}</b>`;
+      }
+
+      return { sfx, speak, speakAll, refreshVoices, updateVoiceInfo };
+    })();
+
+    /* ============================================================
+       5. TOAST & CONFETTI CELEBRATION
+       ============================================================ */
+    function toast(msg, ms = 2400) {
+      const wrap = document.getElementById("toastWrap");
+      const el = document.createElement("div");
+      el.className = "toast";
+      el.textContent = msg;
+      wrap.appendChild(el);
+      setTimeout(() => { el.style.opacity = "0"; el.style.transition = "opacity 0.25s"; setTimeout(() => el.remove(), 260); }, ms);
+    }
+
+    const confettiCanvas = document.getElementById("confettiCanvas");
+    const cCtx = confettiCanvas.getContext("2d");
+    let confettiParts = [];
+    let confettiRaf = null;
+
+    function fireConfetti(count = 55) {
+      if (state.settings.reducedMotion) return;
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+      const colors = ["#38bdf8", "#a855f7", "#fbbf24", "#34d399", "#f472b6", "#f8fafc"];
+      for (let i = 0; i < count; i++) {
+        confettiParts.push({
+          x: window.innerWidth * (0.25 + Math.random() * 0.5),
+          y: window.innerHeight * 0.28,
+          vx: (Math.random() - 0.5) * 12,
+          vy: -Math.random() * 10 - 3,
+          size: 5 + Math.random() * 7,
+          rot: Math.random() * Math.PI * 2,
+          vrot: (Math.random() - 0.5) * 0.25,
+          color: colors[i % colors.length],
+          life: 1
+        });
+      }
+      if (!confettiRaf) tickConfetti();
+    }
+
+    function tickConfetti() {
+      cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      confettiParts.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.34;
+        p.rot += p.vrot;
+        p.life -= 0.014;
+        cCtx.save();
+        cCtx.globalAlpha = Math.max(0, p.life);
+        cCtx.translate(p.x, p.y);
+        cCtx.rotate(p.rot);
+        cCtx.fillStyle = p.color;
+        cCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+        cCtx.restore();
+      });
+      confettiParts = confettiParts.filter(p => p.life > 0);
+      if (confettiParts.length) confettiRaf = requestAnimationFrame(tickConfetti);
+      else { confettiRaf = null; cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height); }
+    }
+
+    /* ============================================================
+       6. ANIMATED CAROUSEL BACKGROUND CANVAS
+       ============================================================ */
+    const bgCanvas = document.getElementById("bgCanvas");
+    const bCtx = bgCanvas.getContext("2d");
+    let bgW = 0, bgH = 0, bgStars = [], bgAngle = 0;
+
+    function initBg() {
+      bgW = bgCanvas.width = window.innerWidth;
+      bgH = bgCanvas.height = window.innerHeight;
+      bgStars = Array.from({ length: Math.min(85, Math.floor(bgW * bgH / 16000) + 28) }, () => ({
+        x: Math.random() * bgW,
+        y: Math.random() * bgH,
+        r: 0.8 + Math.random() * 2.2,
+        vx: (Math.random() - 0.5) * 0.25,
+        vy: (Math.random() - 0.5) * 0.22,
+        a: 0.25 + Math.random() * 0.65,
+        p: Math.random() * Math.PI * 2
+      }));
+    }
+
+    function drawBg() {
+      bCtx.clearRect(0, 0, bgW, bgH);
+      const reduced = state.settings.reducedMotion;
+      if (!reduced) bgAngle += 0.0022;
+
+      // Subtle orbiting rings in deep background
+      bCtx.save();
+      bCtx.translate(bgW * 0.5, bgH * 0.48);
+      for (let i = 0; i < 3; i++) {
+        bCtx.save();
+        bCtx.rotate(bgAngle * (i % 2 === 0 ? 1 : -0.7) + i * 0.7);
+        bCtx.scale(1, 0.36);
+        bCtx.beginPath();
+        bCtx.arc(0, 0, Math.min(bgW, bgH) * (0.34 + i * 0.14), 0, Math.PI * 2);
+        bCtx.strokeStyle = `rgba(255,255,255,${0.06 - i * 0.012})`;
+        bCtx.lineWidth = 1.5;
+        bCtx.stroke();
+        bCtx.restore();
+      }
+      bCtx.restore();
+
+      // Twinkling parallax stars/orbs
+      bgStars.forEach(s => {
+        if (!reduced) {
+          s.x += s.vx;
+          s.y += s.vy;
+          s.p += 0.025;
+          if (s.x < -10) s.x = bgW + 10;
+          if (s.x > bgW + 10) s.x = -10;
+          if (s.y < -10) s.y = bgH + 10;
+          if (s.y > bgH + 10) s.y = -10;
+        }
+        const alpha = s.a * (0.65 + 0.35 * Math.sin(s.p));
+        bCtx.beginPath();
+        bCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        bCtx.fillStyle = `rgba(255,255,255,${alpha})`;
+        bCtx.fill();
+      });
+
+      requestAnimationFrame(drawBg);
+    }
+
+    initBg();
+    drawBg();
+    window.addEventListener("resize", () => { initBg(); layoutOrbitMenu(); layoutOrbitCards(); });
+
+    let bgCarouselTimer = null;
+    function setTheme(theme) {
+      if (!THEMES.includes(theme)) theme = "aurora";
+      state.settings.theme = theme;
+      document.documentElement.setAttribute("data-theme", theme);
+      document.querySelectorAll(".bg-dot").forEach(d => d.classList.toggle("active", d.dataset.theme === theme));
+      saveState();
+    }
+
+    function nextTheme() {
+      const i = THEMES.indexOf(state.settings.theme);
+      setTheme(THEMES[(i + 1) % THEMES.length]);
+    }
+
+    function startBgCarousel() {
+      stopBgCarousel();
+      if (!state.settings.autoBg || state.settings.reducedMotion) return;
+      bgCarouselTimer = setInterval(nextTheme, 24000);
+    }
+    function stopBgCarousel() {
+      if (bgCarouselTimer) { clearInterval(bgCarouselTimer); bgCarouselTimer = null; }
+    }
+
+    /* ============================================================
+       7. STATS & SETTINGS SYNC
+       ============================================================ */
+    function updateGlobalStats() {
+      const total = getTotalMasteredCount();
+      document.getElementById("statXp").textContent = state.xp;
+      document.getElementById("statMastered").textContent = `${total}/800`;
+      document.getElementById("statStreak").textContent = state.streak;
+      document.getElementById("overallProgLabel").textContent = `Kemajuan Keseluruhan: ${Math.round((total / 800) * 100)}%`;
+      document.getElementById("muteIcon").textContent = state.settings.muted ? "🔇" : "🔊";
+      document.getElementById("btnMute").classList.toggle("active", state.settings.muted);
+    }
+
+    function applySettingsUI() {
+      const s = state.settings;
+      document.documentElement.setAttribute("data-font", s.font);
+      document.documentElement.setAttribute("data-contrast", s.contrast ? "high" : "normal");
+      document.documentElement.setAttribute("data-dyslexia", s.dyslexia ? "on" : "off");
+      document.documentElement.setAttribute("data-motion", s.reducedMotion ? "reduced" : "normal");
+      setTheme(s.theme);
+
+      document.querySelectorAll(".seg-row").forEach(row => {
+        const key = row.dataset.setting;
+        row.querySelectorAll(".seg-btn").forEach(btn => {
+          btn.classList.toggle("active", String(s[key]) === String(btn.dataset.val));
+        });
+      });
+
+      document.querySelectorAll(".switch[data-toggle]").forEach(sw => {
+        const on = Boolean(s[sw.dataset.toggle]);
+        sw.classList.toggle("on", on);
+        sw.setAttribute("aria-checked", String(on));
+      });
+
+      if (s.autoBg && !s.reducedMotion) startBgCarousel();
+      else stopBgCarousel();
+
+      updateGlobalStats();
+    }
+
+    function addXp(amount, bumpStreak = false) {
+      state.xp += amount;
+      if (bumpStreak) state.streak += 1;
+      saveState();
+      updateGlobalStats();
+    }
+
+    /* ============================================================
+       8. ORBIT 3D UNIT MENU (HOME HUB)
+       ============================================================ */
+    const orbitMenuRing = document.getElementById("orbitMenuRing");
+    const orbitMenuStage = document.getElementById("orbitMenuStage");
+
+    function getMenuRadius() {
+      const w = window.innerWidth;
+      if (w < 520) return 245;
+      if (w < 820) return 320;
+      return 390;
+    }
+
+    function buildOrbitMenu() {
+      orbitMenuRing.innerHTML = "";
+      UNIT_META.forEach((u, i) => {
+        const pod = document.createElement("button");
+        pod.className = "unit-pod";
+        pod.style.setProperty("--pod-color", u.color);
+        pod.setAttribute("aria-label", `${u.title}. Tekan untuk memilih atau membuka.`);
+        pod.dataset.idx = i;
+        pod.innerHTML = `
+          <span class="unit-pod-badge">Unit ${u.id} · 100 Kad</span>
+          <div class="unit-pod-icon" aria-hidden="true">${u.icon}</div>
+          <div>
+            <div class="unit-pod-title">${u.short}</div>
+            <div class="unit-pod-desc">EN · AR · BM</div>
+          </div>
+          <div class="pod-progress-wrap">
+            <div class="pod-progress-meta"><span>Kemajuan</span><span class="pod-count">0/100</span></div>
+            <div class="progress-bar"><div class="progress-fill" style="width:0%"></div></div>
+          </div>
+        `;
+        pod.addEventListener("click", (e) => {
+          if (menuDragged) return;
+          if (i === activeUnitIdx) openUnit(i, "orbit");
+          else { activeUnitIdx = i; AudioEngine.sfx("tick"); layoutOrbitMenu(); }
+        });
+        orbitMenuRing.appendChild(pod);
+      });
+
+      const qGrid = document.getElementById("quickUnitGrid");
+      qGrid.innerHTML = "";
+      UNIT_META.forEach((u, i) => {
+        const qc = document.createElement("button");
+        qc.className = "quick-card";
+        qc.style.setProperty("--pod-color", u.color);
+        qc.dataset.idx = i;
+        qc.innerHTML = `
+          <div class="quick-top"><span>${u.icon}</span><span class="quick-num">U${u.id}</span></div>
+          <div class="quick-title">${u.short}</div>
+          <div class="progress-bar"><div class="progress-fill" style="width:0%"></div></div>
+        `;
+        qc.addEventListener("click", () => openUnit(i, "orbit"));
+        qGrid.appendChild(qc);
+      });
+
+      layoutOrbitMenu();
+    }
+
+    let menuRotationStep = 0; // continuous step to take shortest rotation path
+    function layoutOrbitMenu() {
+      const r = getMenuRadius();
+      const angleStep = 360 / UNIT_META.length;
+      // Keep menuRotationStep aligned modulo 8 with activeUnitIdx
+      const mod = ((menuRotationStep % 8) + 8) % 8;
+      let diff = activeUnitIdx - mod;
+      if (diff > 4) diff -= 8;
+      if (diff < -4) diff += 8;
+      menuRotationStep += diff;
+
+      orbitMenuRing.style.transform = `translateZ(-${r * 0.25}px) rotateY(${-menuRotationStep * angleStep}deg)`;
+
+      orbitMenuRing.querySelectorAll(".unit-pod").forEach((pod, i) => {
+        const theta = i * angleStep;
+        const done = getUnitMasteredCount(UNIT_META[i].key);
+        pod.style.transform = `rotateY(${theta}deg) translateZ(${r}px)`;
+        let rel = Math.abs(i - activeUnitIdx);
+        rel = Math.min(rel, 8 - rel);
+        pod.classList.toggle("is-center", rel === 0);
+        pod.style.opacity = rel === 0 ? "1" : rel === 1 ? "0.86" : rel === 2 ? "0.52" : "0.28";
+        pod.style.filter = rel === 0 ? "none" : rel === 1 ? "brightness(0.9)" : "brightness(0.68) blur(0.4px)";
+        pod.querySelector(".pod-count").textContent = `${done}/100`;
+        pod.querySelector(".progress-fill").style.width = `${done}%`;
+      });
+
+      document.querySelectorAll(".quick-card").forEach((qc, i) => {
+        const done = getUnitMasteredCount(UNIT_META[i].key);
+        qc.classList.toggle("selected", i === activeUnitIdx);
+        qc.querySelector(".progress-fill").style.width = `${done}%`;
+      });
+
+      const u = UNIT_META[activeUnitIdx];
+      document.getElementById("spotIcon").textContent = u.icon;
+      document.getElementById("spotTitle").textContent = u.title;
+      document.getElementById("spotDesc").textContent = u.desc;
+      document.documentElement.style.setProperty("--unit-color", u.color);
+    }
+
+    function stepMenu(dir) {
+      activeUnitIdx = (activeUnitIdx + dir + UNIT_META.length) % UNIT_META.length;
+      AudioEngine.sfx("tick");
+      layoutOrbitMenu();
+    }
+
+    // Drag / swipe support for 3D Orbit Menu
+    let menuDragStartX = 0, menuDragging = false, menuDragged = false;
+    orbitMenuStage.addEventListener("pointerdown", e => {
+      menuDragging = true; menuDragged = false; menuDragStartX = e.clientX;
+    });
+    window.addEventListener("pointermove", e => {
+      if (!menuDragging) return;
+      const dx = e.clientX - menuDragStartX;
+      if (Math.abs(dx) > 48) {
+        menuDragged = true;
+        stepMenu(dx < 0 ? 1 : -1);
+        menuDragStartX = e.clientX;
+      }
+    });
+    window.addEventListener("pointerup", () => {
+      menuDragging = false;
+      setTimeout(() => { menuDragged = false; }, 50);
+    });
+    orbitMenuStage.addEventListener("wheel", e => {
+      if (Math.abs(e.deltaX) > Math.abs(e.deltaY) || e.shiftKey) {
+        e.preventDefault();
+        stepMenu((e.deltaX || e.deltaY) > 0 ? 1 : -1);
+      }
+    }, { passive: false });
+
+    /* ============================================================
+       9. WORKSPACE NAVIGATION & DIFFICULTY FILTERING
+       ============================================================ */
+    function computeDeckIndices() {
+      const total = getUnitData().length;
+      let arr = [];
+      if (activeDiff === "easy") for (let i = 0; i < Math.min(20, total); i++) arr.push(i);
+      else if (activeDiff === "med") for (let i = 20; i < Math.min(60, total); i++) arr.push(i);
+      else if (activeDiff === "hard") for (let i = 60; i < total; i++) arr.push(i);
+      else for (let i = 0; i < total; i++) arr.push(i);
+      deckIndices = arr;
+      deckPos = 0;
+      isFlipped = false;
+    }
+
+    function openUnit(idx, mode = "orbit") {
+      stopMenuAuto();
+      activeUnitIdx = idx;
+      const u = UNIT_META[idx];
+      document.documentElement.style.setProperty("--unit-color", u.color);
+      document.getElementById("wsUnitIcon").textContent = u.icon;
+      document.getElementById("wsUnitTitle").textContent = u.title;
+      document.getElementById("wsUnitSub").textContent = u.desc;
+
+      if (state.settings.autoBg) setTheme(u.theme);
+
+      document.getElementById("homeView").classList.remove("active");
+      document.getElementById("unitView").classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+
+      computeDeckIndices();
+      updateUnitProgressBar();
+      switchMode(mode);
+      AudioEngine.sfx("flip");
+    }
+
+    function goHome() {
+      stopAutoTour();
+      document.getElementById("unitView").classList.remove("active");
+      document.getElementById("homeView").classList.add("active");
+      layoutOrbitMenu();
+      updateGlobalStats();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function updateUnitProgressBar() {
+      const u = UNIT_META[activeUnitIdx];
+      const done = getUnitMasteredCount(u.key);
+      document.getElementById("wsProgressFill").style.width = `${done}%`;
+      document.getElementById("wsProgressText").textContent = `${done}/100`;
+    }
+
+    function switchMode(mode) {
+      stopAutoTour();
+      activeMode = mode;
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.mode === mode));
+      document.getElementById("panelOrbit").classList.toggle("active", mode === "orbit");
+      document.getElementById("panelQuiz").classList.toggle("active", mode === "quiz");
+      document.getElementById("panelListen").classList.toggle("active", mode === "listen");
+      document.getElementById("panelList").classList.toggle("active", mode === "list");
+
+      if (mode === "orbit") layoutOrbitCards();
+      else if (mode === "quiz") initQuiz();
+      else if (mode === "listen") initListen();
+      else if (mode === "list") renderList();
+    }
+
+    function getDiffLabel() {
+      return activeDiff === "easy" ? "Mudah (1–20)" : activeDiff === "med" ? "Sederhana (21–60)" : activeDiff === "hard" ? "Mencabar (61–100)" : "Semua (100)";
+    }
+
+    /* ============================================================
+       10. ORBIT 3D FLASHCARD CAROUSEL (FRONT EN / BACK AR + BM)
+       ============================================================ */
+    const cardOrbitStage = document.getElementById("cardOrbitStage");
+    const ORBIT_SLOTS = [-3, -2, -1, 0, 1, 2, 3];
+
+    function buildCardHtml(item, meta, done) {
+      const diffText = item.rawIdx < 20 ? "🟢 Mudah" : item.rawIdx < 60 ? "🟡 Sederhana" : "🔴 Mencabar";
+      const isLong = item.en.length > 26;
+      const isLongAr = item.ar.length > 18;
+      const frontMs = item.isQuiz ? `Petunjuk BM: ${item.msHint}` : item.ms;
+      const msVisible = state.settings.showMsFront || item.isQuiz;
+
+      return `
+        <div class="flashcard-inner">
+          <div class="card-face card-front">
+            <div class="card-top">
+              <span class="card-chip">#${item.rawIdx + 1} · ${diffText}</span>
+              <span class="card-chip ${done ? "mastered" : ""}">${done ? "✓ Faham" : "EN Depan"}</span>
+            </div>
+            <div class="card-body">
+              <div class="visual-frame ${isLong ? "small" : ""}" aria-hidden="true">${item.emoji}</div>
+              <div class="card-en ${isLong ? "sentence" : ""}">${escapeHtml(item.en)}</div>
+              ${msVisible ? `<div class="card-ms">${escapeHtml(frontMs)}</div>` : ""}
+              <div class="card-audio-row">
+                <button class="audio-btn" data-speak="en" aria-label="Dengar Bahasa Inggeris">🔊 EN</button>
+                <button class="audio-btn" data-speak="ms" aria-label="Dengar Bahasa Melayu">🔊 BM</button>
+              </div>
+            </div>
+            <div class="card-hint">👆 Ketik kad untuk pusing ke Bahasa Arab & terjemahan</div>
+          </div>
+
+          <div class="card-face card-back">
+            <div class="card-top">
+              <span class="card-chip">#${item.rawIdx + 1} · ${meta.short}</span>
+              <span class="card-chip ar">العربية · Belakang</span>
+            </div>
+            <div class="card-body">
+              <div class="visual-frame small" aria-hidden="true">${item.emoji}</div>
+              <div class="card-ar ${isLongAr ? "sentence" : ""}" lang="ar" dir="rtl">${escapeHtml(item.ar)}</div>
+              ${item.isQuiz ? `<div class="card-ans-pill">Jawapan EN: ${escapeHtml(item.ansEn)}</div>` : ""}
+              <div class="card-ms">🇲🇾 ${escapeHtml(item.ms)}</div>
+              ${state.settings.showEnBack && !item.isQuiz ? `<div style="font-size:0.84rem;color:var(--text-soft);font-weight:700;">🇬🇧 ${escapeHtml(item.en)}</div>` : ""}
+              <div class="card-audio-row">
+                <button class="audio-btn" data-speak="ar" aria-label="Dengar Bahasa Arab">🔊 AR</button>
+                <button class="audio-btn" data-speak="ms" aria-label="Dengar Bahasa Melayu">🔊 BM</button>
+                <button class="audio-btn" data-speak="en" aria-label="Dengar Bahasa Inggeris">🔊 EN</button>
+              </div>
+            </div>
+            <div class="card-hint">👆 Ketik untuk kembali ke hadapan</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[m]));
+    }
+
+    function layoutOrbitCards() {
+      const meta = UNIT_META[activeUnitIdx];
+      const rows = getUnitData();
+      const len = deckIndices.length;
+      if (!len) return;
+
+      // Remove old slots while keeping floor ring
+      cardOrbitStage.querySelectorAll(".orbit-slot").forEach(el => el.remove());
+
+      const spreadX = Math.min(250, Math.max(120, window.innerWidth * 0.25));
+      ORBIT_SLOTS.forEach(offset => {
+        if (Math.abs(offset) > Math.floor((len - 1) / 2) && len < 7) return;
+        const pos = ((deckPos + offset) % len + len) % len;
+        const rawIdx = deckIndices[pos];
+        const item = parseItem(meta, rows[rawIdx], rawIdx);
+        const done = isMastered(meta.key, rawIdx);
+
+        const slot = document.createElement("div");
+        slot.className = "orbit-slot" + (offset === 0 ? " is-center" : "") + (offset === 0 && isFlipped ? " flipped" : "");
+        const absO = Math.abs(offset);
+        const tx = offset * spreadX * (absO === 1 ? 0.92 : absO === 2 ? 0.78 : 0.65);
+        const tz = -absO * 165;
+        const ry = -offset * 24;
+        const sc = offset === 0 ? 1 : Math.max(0.56, 1 - absO * 0.14);
+        slot.style.transform = `translate3d(${tx}px, ${absO * 10}px, ${tz}px) rotateY(${ry}deg) scale(${sc})`;
+        slot.style.zIndex = String(20 - absO);
+        slot.style.opacity = offset === 0 ? "1" : absO === 1 ? "0.78" : absO === 2 ? "0.42" : "0.18";
+        slot.style.filter = offset === 0 ? "none" : `brightness(${Math.max(0.45, 0.92 - absO * 0.18)}) blur(${absO * 0.5}px)`;
+
+        slot.innerHTML = buildCardHtml(item, meta, done);
+
+        // Audio buttons inside card
+        slot.querySelectorAll(".audio-btn[data-speak]").forEach(btn => {
+          btn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const lang = btn.dataset.speak;
+            const txt = lang === "ar" ? item.ar : lang === "ms" ? (item.isQuiz ? (isFlipped ? item.msAns : item.msHint) : item.ms) : (item.isQuiz && isFlipped ? item.ansEn : item.en);
+            AudioEngine.speak(txt, lang, null, btn);
+          });
+        });
+
+        slot.addEventListener("click", () => {
+          if (cardDragged) return;
+          if (offset === 0) toggleFlip();
+          else stepCard(offset);
+        });
+
+        cardOrbitStage.appendChild(slot);
+      });
+
+      const slider = document.getElementById("cardSlider");
+      slider.max = String(len - 1);
+      slider.value = String(deckPos);
+      document.getElementById("deckCount").textContent = `${deckPos + 1} / ${len}`;
+
+      const curRaw = deckIndices[deckPos];
+      const masterBtn = document.getElementById("btnCardMaster");
+      const mastered = isMastered(meta.key, curRaw);
+      masterBtn.textContent = mastered ? "★ Sudah Faham" : "✓ Tandakan Faham";
+    }
+
+    function stepCard(delta) {
+      const len = deckIndices.length;
+      if (!len) return;
+      deckPos = ((deckPos + delta) % len + len) % len;
+      isFlipped = false;
+      AudioEngine.sfx("tick");
+      layoutOrbitCards();
+      if (state.settings.autoRead) {
+        const item = parseItem(UNIT_META[activeUnitIdx], getUnitData()[deckIndices[deckPos]], deckIndices[deckPos]);
+        AudioEngine.speak(item.en, "en");
+      }
+    }
+
+    function toggleFlip() {
+      isFlipped = !isFlipped;
+      const center = cardOrbitStage.querySelector(".orbit-slot.is-center");
+      if (center) center.classList.toggle("flipped", isFlipped);
+      AudioEngine.sfx("flip");
+      if (state.settings.autoRead) {
+        const item = parseItem(UNIT_META[activeUnitIdx], getUnitData()[deckIndices[deckPos]], deckIndices[deckPos]);
+        AudioEngine.speak(isFlipped ? item.ar : item.en, isFlipped ? "ar" : "en");
+      }
+    }
+
+    function toggleMasterCurrent() {
+      const u = UNIT_META[activeUnitIdx];
+      const rawIdx = deckIndices[deckPos];
+      if (!state.mastered[u.key]) state.mastered[u.key] = {};
+      const nextVal = !state.mastered[u.key][rawIdx];
+      state.mastered[u.key][rawIdx] = nextVal;
+      if (nextVal) {
+        addXp(5, true);
+        AudioEngine.sfx("good");
+        toast("Hebat! +5 XP 🌟 Kad ditandakan faham.");
+        const doneCount = getUnitMasteredCount(u.key);
+        if (doneCount === 100 || doneCount === 20 || doneCount === 50) {
+          AudioEngine.sfx("fanfare");
+          fireConfetti(70);
+          toast(`Tahniah! ${doneCount}/100 kad dikuasai dalam ${u.short}! 🎉`, 3400);
+        }
+      } else {
+        saveState();
+        updateGlobalStats();
+      }
+      updateUnitProgressBar();
+      layoutOrbitCards();
+    }
+
+    function shuffleDeck() {
+      for (let i = deckIndices.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [deckIndices[i], deckIndices[j]] = [deckIndices[j], deckIndices[i]];
+      }
+      deckPos = 0;
+      isFlipped = false;
+      AudioEngine.sfx("flip");
+      layoutOrbitCards();
+      toast("Susunan kad telah dirawakkan 🔀");
+    }
+
+    function stopAutoTour() {
+      if (autoTourTimer) { clearTimeout(autoTourTimer); autoTourTimer = null; }
+      const btn = document.getElementById("btnCardAutoTour");
+      if (btn) { btn.classList.remove("active"); btn.setAttribute("aria-pressed", "false"); btn.textContent = "▶️ Auto-Jelajah & Baca"; }
+    }
+
+    function toggleAutoTour() {
+      if (autoTourTimer) { stopAutoTour(); return; }
+      const btn = document.getElementById("btnCardAutoTour");
+      btn.classList.add("active");
+      btn.setAttribute("aria-pressed", "true");
+      btn.textContent = "⏸️ Henti Auto-Jelajah";
+
+      const runStep = async () => {
+        if (!btn.classList.contains("active") || activeMode !== "orbit") return;
+        const item = parseItem(UNIT_META[activeUnitIdx], getUnitData()[deckIndices[deckPos]], deckIndices[deckPos]);
+        isFlipped = false;
+        layoutOrbitCards();
+        await AudioEngine.speak(item.en, "en");
+        if (!btn.classList.contains("active")) return;
+        autoTourTimer = setTimeout(async () => {
+          isFlipped = true;
+          const center = cardOrbitStage.querySelector(".orbit-slot.is-center");
+          if (center) center.classList.add("flipped");
+          AudioEngine.sfx("flip");
+          await AudioEngine.speak(item.ar, "ar");
+          if (!btn.classList.contains("active")) return;
+          await new Promise(r => setTimeout(r, 250));
+          await AudioEngine.speak(item.isQuiz ? item.msAns : item.ms, "ms");
+          if (!btn.classList.contains("active")) return;
+          autoTourTimer = setTimeout(() => {
+            if (!btn.classList.contains("active")) return;
+            deckPos = (deckPos + 1) % deckIndices.length;
+            runStep();
+          }, 1100);
+        }, 700);
+      };
+      runStep();
+    }
+
+    // Drag / swipe for Orbit Flashcards
+    let cardDragX = 0, cardDragging = false, cardDragged = false;
+    cardOrbitStage.addEventListener("pointerdown", e => {
+      if (e.target.closest(".audio-btn")) return;
+      cardDragging = true; cardDragged = false; cardDragX = e.clientX;
+    });
+    window.addEventListener("pointermove", e => {
+      if (!cardDragging) return;
+      const dx = e.clientX - cardDragX;
+      if (Math.abs(dx) > 54) {
+        cardDragged = true;
+        stepCard(dx < 0 ? 1 : -1);
+        cardDragX = e.clientX;
+      }
+    });
+    window.addEventListener("pointerup", () => {
+      cardDragging = false;
+      setTimeout(() => { cardDragged = false; }, 50);
+    });
+
+    /* ============================================================
+       11. QUIZ MODE (MULTIPLE CHOICE + ADAPTIVE DIFFICULTY)
+       ============================================================ */
+    let qState = { score: 0, total: 0, cur: null, answered: false, pool: [], hintShown: false };
+
+    function initQuiz() {
+      qState = { score: 0, total: 0, cur: null, answered: false, pool: [...deckIndices], hintShown: false };
+      shuffleArr(qState.pool);
+      nextQuizQuestion();
+    }
+
+    function shuffleArr(a) {
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function nextQuizQuestion() {
+      const meta = UNIT_META[activeUnitIdx];
+      const rows = getUnitData();
+      if (!qState.pool.length) { qState.pool = [...deckIndices]; shuffleArr(qState.pool); }
+      const rawIdx = qState.pool.pop();
+      const item = parseItem(meta, rows[rawIdx], rawIdx);
+      qState.cur = item;
+      qState.answered = false;
+      qState.hintShown = activeDiff === "easy";
+
+      const choiceCount = activeDiff === "easy" ? 3 : 4;
+      const distractors = [];
+      const candidates = [...Array(rows.length).keys()].filter(i => i !== rawIdx);
+      shuffleArr(candidates);
+      const seenLabels = new Set([item.isQuiz ? item.ansEn.toLowerCase() : item.ms.toLowerCase()]);
+      for (const cIdx of candidates) {
+        const cand = parseItem(meta, rows[cIdx], cIdx);
+        const key = (cand.isQuiz ? cand.ansEn : cand.ms).toLowerCase();
+        if (seenLabels.has(key)) continue;
+        seenLabels.add(key);
+        distractors.push(cand);
+        if (distractors.length >= choiceCount - 1) break;
+      }
+
+      const options = shuffleArr([item, ...distractors]);
+      document.getElementById("qStatNum").textContent = `Soalan ${qState.total + 1}`;
+      document.getElementById("qStatDiff").textContent = `Aras: ${getDiffLabel()}`;
+      document.getElementById("qStatScore").textContent = `Skor: ${qState.score} / ${qState.total}`;
+      document.getElementById("qStatStreak").textContent = `🔥 ${state.streak}`;
+      document.getElementById("qEmoji").textContent = item.emoji;
+      document.getElementById("qText").textContent = item.isQuiz ? item.en : `Apakah maksud "${item.en}"?`;
+      document.getElementById("qHint").textContent = qState.hintShown
+        ? (item.isQuiz ? `💡 Petunjuk BM: ${item.msHint}` : `💡 Arab: ${item.ar}`)
+        : "";
+      document.getElementById("qFeedback").innerHTML = "";
+      document.getElementById("qBtnNext").style.display = "none";
+
+      const optWrap = document.getElementById("qOptions");
+      optWrap.innerHTML = "";
+      options.forEach((opt, i) => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn";
+        btn.dataset.correct = opt.rawIdx === item.rawIdx ? "1" : "0";
+        const label = item.isQuiz ? `${opt.ansEn}` : `${opt.ms}`;
+        btn.innerHTML = `<span class="option-key">${i + 1}</span><span>${escapeHtml(label)}</span>`;
+        btn.addEventListener("click", () => answerQuiz(btn, item));
+        optWrap.appendChild(btn);
+      });
+    }
+
+    function answerQuiz(btn, item) {
+      if (qState.answered) return;
+      qState.answered = true;
+      qState.total += 1;
+      const ok = btn.dataset.correct === "1";
+
+      document.querySelectorAll("#qOptions .option-btn").forEach(b => {
+        b.disabled = true;
+        if (b.dataset.correct === "1") b.classList.add("correct");
+      });
+
+      const fb = document.getElementById("qFeedback");
+      if (ok) {
+        qState.score += 1;
+        addXp(10, true);
+        AudioEngine.sfx("good");
+        if (!state.mastered[UNIT_META[activeUnitIdx].key]) state.mastered[UNIT_META[activeUnitIdx].key] = {};
+        state.mastered[UNIT_META[activeUnitIdx].key][item.rawIdx] = true;
+        saveState();
+        updateUnitProgressBar();
+        if (state.streak % 5 === 0) { fireConfetti(50); AudioEngine.sfx("fanfare"); }
+        fb.innerHTML = `
+          <div class="feedback-box good">
+            <div><strong>🎉 Betul! +10 XP</strong></div>
+            <div class="feedback-ar" lang="ar" dir="rtl">${escapeHtml(item.ar)}</div>
+            <div>${escapeHtml(item.ms)}</div>
+          </div>`;
+      } else {
+        btn.classList.add("wrong");
+        state.streak = 0;
+        saveState();
+        updateGlobalStats();
+        AudioEngine.sfx("bad");
+        fb.innerHTML = `
+          <div class="feedback-box bad">
+            <div><strong>💡 Cuba lagi nanti! Jawapan betul:</strong> ${escapeHtml(item.isQuiz ? item.ansEn : item.ms)}</div>
+            <div class="feedback-ar" lang="ar" dir="rtl">${escapeHtml(item.ar)}</div>
+            <div>${escapeHtml(item.ms)}</div>
+          </div>`;
+      }
+
+      document.getElementById("qStatScore").textContent = `Skor: ${qState.score} / ${qState.total}`;
+      document.getElementById("qStatStreak").textContent = `🔥 ${state.streak}`;
+      document.getElementById("qBtnNext").style.display = "inline-flex";
+    }
+
+    /* ============================================================
+       12. LISTEN & GUESS MODE (DENGAR & TEKA)
+       ============================================================ */
+    let lState = { score: 0, total: 0, cur: null, answered: false, lang: "en", pool: [] };
+
+    function initListen() {
+      lState.pool = [...deckIndices];
+      shuffleArr(lState.pool);
+      lState.score = 0;
+      lState.total = 0;
+      nextListenQuestion(false);
+    }
+
+    function nextListenQuestion(autoPlay = true) {
+      const meta = UNIT_META[activeUnitIdx];
+      const rows = getUnitData();
+      if (!lState.pool.length) { lState.pool = [...deckIndices]; shuffleArr(lState.pool); }
+      const rawIdx = lState.pool.pop();
+      const item = parseItem(meta, rows[rawIdx], rawIdx);
+      lState.cur = item;
+      lState.answered = false;
+
+      const count = activeDiff === "easy" ? 3 : 4;
+      const distractors = [];
+      const candidates = shuffleArr([...Array(rows.length).keys()].filter(i => i !== rawIdx));
+      const seen = new Set([item.en.toLowerCase()]);
+      for (const cIdx of candidates) {
+        const cand = parseItem(meta, rows[cIdx], cIdx);
+        if (seen.has(cand.en.toLowerCase())) continue;
+        seen.add(cand.en.toLowerCase());
+        distractors.push(cand);
+        if (distractors.length >= count - 1) break;
+      }
+
+      const options = shuffleArr([item, ...distractors]);
+      document.getElementById("lStatNum").textContent = `Cabaran Audio ${lState.total + 1}`;
+      document.getElementById("lStatScore").textContent = `Skor: ${lState.score} / ${lState.total}`;
+      document.getElementById("lLangBadge").textContent = `Bahasa: ${lState.lang === "en" ? "Inggeris (EN)" : "Arab (AR)"}`;
+      document.getElementById("lToggleLang").textContent = lState.lang === "en" ? "🌐 Tukar ke Audio Arab" : "🌐 Tukar ke Audio Inggeris";
+      document.getElementById("lFeedback").innerHTML = "";
+      document.getElementById("lBtnNext").style.display = "none";
+
+      const wrap = document.getElementById("lOptions");
+      wrap.innerHTML = "";
+      options.forEach((opt, i) => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn";
+        btn.dataset.correct = opt.rawIdx === item.rawIdx ? "1" : "0";
+        btn.innerHTML = `<span class="option-key">${i + 1}</span><span style="font-size:1.35rem">${opt.emoji}</span><span>${escapeHtml(opt.isQuiz ? opt.msAns : opt.ms)}</span>`;
+        btn.addEventListener("click", () => answerListen(btn, item));
+        wrap.appendChild(btn);
+      });
+
+      if (autoPlay) playListenAudio();
+    }
+
+    function playListenAudio(slow = false) {
+      if (!lState.cur) return;
+      const txt = lState.lang === "ar" ? lState.cur.ar : (lState.cur.isQuiz ? lState.cur.ansEn : lState.cur.en);
+      AudioEngine.speak(txt, lState.lang, slow ? 0.65 : null);
+    }
+
+    function answerListen(btn, item) {
+      if (lState.answered) return;
+      lState.answered = true;
+      lState.total += 1;
+      const ok = btn.dataset.correct === "1";
+
+      document.querySelectorAll("#lOptions .option-btn").forEach(b => {
+        b.disabled = true;
+        if (b.dataset.correct === "1") b.classList.add("correct");
+      });
+
+      const fb = document.getElementById("lFeedback");
+      if (ok) {
+        lState.score += 1;
+        addXp(12, true);
+        AudioEngine.sfx("good");
+        fb.innerHTML = `<div class="feedback-box good"><strong>🎧 Tepat! +12 XP</strong><div>${item.emoji} ${escapeHtml(item.isQuiz ? item.ansEn : item.en)} — ${escapeHtml(item.ms)}</div><div class="feedback-ar" lang="ar" dir="rtl">${escapeHtml(item.ar)}</div></div>`;
+      } else {
+        btn.classList.add("wrong");
+        state.streak = 0;
+        saveState();
+        updateGlobalStats();
+        AudioEngine.sfx("bad");
+        fb.innerHTML = `<div class="feedback-box bad"><strong>Jawapan tepat:</strong><div>${item.emoji} ${escapeHtml(item.isQuiz ? item.ansEn : item.en)} — ${escapeHtml(item.ms)}</div><div class="feedback-ar" lang="ar" dir="rtl">${escapeHtml(item.ar)}</div></div>`;
+      }
+
+      document.getElementById("lStatScore").textContent = `Skor: ${lState.score} / ${lState.total}`;
+      document.getElementById("lBtnNext").style.display = "inline-flex";
+    }
+
+    /* ============================================================
+       13. LIST 100 EXPLORER
+       ============================================================ */
+    function renderList() {
+      const meta = UNIT_META[activeUnitIdx];
+      const rows = getUnitData();
+      const q = document.getElementById("listSearch").value.trim().toLowerCase();
+      const filter = document.getElementById("listFilter").value;
+      const grid = document.getElementById("explorerGrid");
+      grid.innerHTML = "";
+
+      const frag = document.createDocumentFragment();
+      let shown = 0;
+      deckIndices.forEach((rawIdx, pos) => {
+        const item = parseItem(meta, rows[rawIdx], rawIdx);
+        const done = isMastered(meta.key, rawIdx);
+        if (filter === "todo" && done) return;
+        if (filter === "done" && !done) return;
+        if (q && !(item.en.toLowerCase().includes(q) || item.ms.toLowerCase().includes(q) || item.ar.includes(q) || item.ansEn.toLowerCase().includes(q))) return;
+
+        shown++;
+        const card = document.createElement("div");
+        card.className = "explorer-item" + (done ? " done" : "");
+        card.innerHTML = `
+          <div class="ex-top">
+            <span class="card-chip">#${rawIdx + 1} ${done ? "✓" : ""}</span>
+            <span class="ex-emoji">${item.emoji}</span>
+          </div>
+          <div class="ex-en">${escapeHtml(item.en)}</div>
+          <div class="ex-ms">${escapeHtml(item.ms)}</div>
+          <div class="ex-ar" lang="ar" dir="rtl">${escapeHtml(item.ar)}</div>
+          <div class="ex-actions">
+            <button class="audio-btn" data-lang="en">🔊 EN</button>
+            <button class="audio-btn" data-lang="ar">🔊 AR</button>
+            <button class="audio-btn" data-lang="ms">🔊 BM</button>
+            <button class="audio-btn" data-jump="1">🪐 Orbit</button>
+          </div>
+        `;
+        card.querySelectorAll("[data-lang]").forEach(b => {
+          b.addEventListener("click", () => {
+            const lang = b.dataset.lang;
+            const txt = lang === "ar" ? item.ar : lang === "ms" ? item.ms : item.en;
+            AudioEngine.speak(txt, lang, null, b);
+          });
+        });
+        card.querySelector("[data-jump]").addEventListener("click", () => {
+          deckPos = pos;
+          isFlipped = false;
+          switchMode("orbit");
+        });
+        frag.appendChild(card);
+      });
+
+      if (!shown) {
+        const empty = document.createElement("div");
+        empty.style.cssText = "grid-column:1/-1;text-align:center;padding:28px;color:var(--text-soft);font-weight:700;";
+        empty.textContent = "Tiada kad ditemui untuk carian ini.";
+        grid.appendChild(empty);
+      } else grid.appendChild(frag);
+    }
+
+    /* ============================================================
+       14. MENU AUTO-ORBIT & EVENT BINDINGS
+       ============================================================ */
+    function stopMenuAuto() {
+      if (menuAutoTimer) { clearInterval(menuAutoTimer); menuAutoTimer = null; }
+      const b = document.getElementById("btnMenuAuto");
+      b.classList.remove("active");
+      b.setAttribute("aria-pressed", "false");
+    }
+
+    function toggleMenuAuto() {
+      if (menuAutoTimer) { stopMenuAuto(); return; }
+      if (state.settings.reducedMotion) { toast("Auto-orbit dimatikan dalam mod Kurangkan Animasi."); return; }
+      const b = document.getElementById("btnMenuAuto");
+      b.classList.add("active");
+      b.setAttribute("aria-pressed", "true");
+      menuAutoTimer = setInterval(() => stepMenu(1), 2800);
+    }
+
+    // Top bar
+    document.getElementById("btnHomeLogo").addEventListener("click", goHome);
+    document.getElementById("btnBackHome").addEventListener("click", goHome);
+    document.getElementById("btnMute").addEventListener("click", () => {
+      state.settings.muted = !state.settings.muted;
+      if (state.settings.muted && "speechSynthesis" in window) try { window.speechSynthesis.cancel(); } catch {}
+      saveState();
+      updateGlobalStats();
+      toast(state.settings.muted ? "Bunyi dibisukan 🔇" : "Bunyi diaktifkan 🔊");
+    });
+    document.getElementById("btnBgNext").addEventListener("click", () => { nextTheme(); toast(`Latar: ${state.settings.theme.toUpperCase()} 🎨`); });
+    document.querySelectorAll(".bg-dot").forEach(d => d.addEventListener("click", () => setTheme(d.dataset.theme)));
+
+    // Home Menu Controls
+    document.getElementById("btnMenuPrev").addEventListener("click", () => stepMenu(-1));
+    document.getElementById("btnMenuNext").addEventListener("click", () => stepMenu(1));
+    document.getElementById("btnMenuAuto").addEventListener("click", toggleMenuAuto);
+    document.getElementById("btnMenuOpen").addEventListener("click", () => openUnit(activeUnitIdx, "orbit"));
+    document.getElementById("btnSpotCards").addEventListener("click", () => openUnit(activeUnitIdx, "orbit"));
+    document.getElementById("btnSpotQuiz").addEventListener("click", () => openUnit(activeUnitIdx, "quiz"));
+    document.getElementById("btnSpotListen").addEventListener("click", () => openUnit(activeUnitIdx, "listen"));
+
+    // Mode tabs & difficulty pills
+    document.querySelectorAll(".tab-btn").forEach(b => b.addEventListener("click", () => switchMode(b.dataset.mode)));
+    document.querySelectorAll(".pill-btn").forEach(p => p.addEventListener("click", () => {
+      document.querySelectorAll(".pill-btn").forEach(x => x.classList.remove("active"));
+      p.classList.add("active");
+      activeDiff = p.dataset.diff;
+      computeDeckIndices();
+      if (activeMode === "orbit") layoutOrbitCards();
+      else if (activeMode === "quiz") initQuiz();
+      else if (activeMode === "listen") initListen();
+      else if (activeMode === "list") renderList();
+    }));
+
+    // Orbit Flashcard controls
+    document.getElementById("btnCardPrev").addEventListener("click", () => stepCard(-1));
+    document.getElementById("btnCardNext").addEventListener("click", () => stepCard(1));
+    document.getElementById("btnCardFlip").addEventListener("click", toggleFlip);
+    document.getElementById("btnCardMaster").addEventListener("click", toggleMasterCurrent);
+    document.getElementById("btnCardShuffle").addEventListener("click", shuffleDeck);
+    document.getElementById("btnCardAutoTour").addEventListener("click", toggleAutoTour);
+    document.getElementById("btnCardReadAll").addEventListener("click", () => {
+      const item = parseItem(UNIT_META[activeUnitIdx], getUnitData()[deckIndices[deckPos]], deckIndices[deckPos]);
+      AudioEngine.speakAll(item);
+    });
+    document.getElementById("cardSlider").addEventListener("input", e => {
+      deckPos = Number(e.target.value) || 0;
+      isFlipped = false;
+      layoutOrbitCards();
+    });
+
+    // Quiz controls
+    document.getElementById("qBtnAudioEn").addEventListener("click", e => qState.cur && AudioEngine.speak(qState.cur.en, "en", null, e.currentTarget));
+    document.getElementById("qBtnAudioMs").addEventListener("click", e => qState.cur && AudioEngine.speak(qState.cur.isQuiz ? qState.cur.msHint : qState.cur.ms, "ms", null, e.currentTarget));
+    document.getElementById("qBtnAudioAr").addEventListener("click", e => qState.cur && AudioEngine.speak(qState.cur.ar, "ar", null, e.currentTarget));
+    document.getElementById("qBtnHint").addEventListener("click", () => {
+      if (!qState.cur) return;
+      qState.hintShown = true;
+      document.getElementById("qHint").textContent = qState.cur.isQuiz ? `💡 Petunjuk BM: ${qState.cur.msHint}` : `💡 Bahasa Arab: ${qState.cur.ar}`;
+    });
+    document.getElementById("qBtnNext").addEventListener("click", nextQuizQuestion);
+    document.getElementById("qBtnReset").addEventListener("click", initQuiz);
+
+    // Listen controls
+    document.getElementById("lBtnPlay").addEventListener("click", () => playListenAudio(false));
+    document.getElementById("lBtnSlow").addEventListener("click", () => playListenAudio(true));
+    document.getElementById("lBtnNext").addEventListener("click", () => nextListenQuestion(true));
+    document.getElementById("lToggleLang").addEventListener("click", () => {
+      lState.lang = lState.lang === "en" ? "ar" : "en";
+      document.getElementById("lLangBadge").textContent = `Bahasa: ${lState.lang === "en" ? "Inggeris (EN)" : "Arab (AR)"}`;
+      document.getElementById("lToggleLang").textContent = lState.lang === "en" ? "🌐 Tukar ke Audio Arab" : "🌐 Tukar ke Audio Inggeris";
+      playListenAudio(false);
+    });
+
+    // List explorer
+    document.getElementById("listSearch").addEventListener("input", renderList);
+    document.getElementById("listFilter").addEventListener
+    document.getElementById("listFilter").addEventListener
+    document.getElementById("listFilter").addEventListener("change", renderList);
+
+    // UDL Accessibility Drawer
+    const udlDrawer = document.getElementById("udlDrawer");
+    const drawerBackdrop = document.getElementById("drawerBackdrop");
+
+    function openUdl() {
+      udlDrawer.classList.add("open");
+      udlDrawer.setAttribute("aria-hidden", "false");
+      drawerBackdrop.classList.add("open");
+      AudioEngine.refreshVoices();
+    }
+
+    function closeUdl() {
+      udlDrawer.classList.remove("open");
+      udlDrawer.setAttribute("aria-hidden", "true");
+      drawerBackdrop.classList.remove("open");
+    }
+
+    document.getElementById("btnUdl").addEventListener("click", openUdl);
+    document.getElementById("btnCloseUdl").addEventListener("click", closeUdl);
+    drawerBackdrop.addEventListener("click", closeUdl);
+
+    // Segmented UDL settings (font size & audio rate)
+    document.querySelectorAll(".seg-row[data-setting]").forEach(row => {
+      const key = row.dataset.setting;
+      row.querySelectorAll(".seg-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.settings[key] = key === "rate" ? Number(btn.dataset.val) : btn.dataset.val;
+          saveState();
+          applySettingsUI();
+          AudioEngine.sfx("tick");
+          if (activeMode === "orbit" && document.getElementById("unitView").classList.contains("active")) {
+            layoutOrbitCards();
+          }
+          toast(key === "rate" ? `Kelajuan audio: ${state.settings.rate}×` : `Saiz teks: ${btn.textContent}`);
+        });
+      });
+    });
+
+    // Toggle switches inside UDL Drawer
+    document.querySelectorAll(".switch[data-toggle]").forEach(sw => {
+      sw.addEventListener("click", () => {
+        const key = sw.dataset.toggle;
+        state.settings[key] = !state.settings[key];
+        if (key === "reducedMotion" && state.settings.reducedMotion) {
+          stopMenuAuto();
+          stopAutoTour();
+        }
+        saveState();
+        applySettingsUI();
+        AudioEngine.sfx("tick");
+        if (document.getElementById("unitView").classList.contains("active") && activeMode === "orbit") {
+          layoutOrbitCards();
+        }
+      });
+    });
+
+    // Test EN, AR & BM voices
+    document.getElementById("btnTestVoices").addEventListener("click", () => {
+      if (state.settings.muted) {
+        state.settings.muted = false;
+        saveState();
+        updateGlobalStats();
+      }
+      toast("Menguji suara EN → AR → BM...");
+      AudioEngine.speakAll({
+        en: "Welcome to Orbita 3D!",
+        ar: "مَرْحَبًا بِكَ فِي أُورْبِيتَا",
+        ms: "Selamat datang ke Orbita 3D!",
+        isQuiz: false
+      });
+    });
+
+    // Reset progress (two-step safe confirmation without native confirm())
+    const btnReset = document.getElementById("btnResetProgress");
+    let resetConfirmTimer = null;
+    btnReset.addEventListener("click", () => {
+      if (!btnReset.dataset.armed) {
+        btnReset.dataset.armed = "1";
+        btnReset.textContent = "⚠️ Tekan Sekali Lagi untuk Padam";
+        resetConfirmTimer = setTimeout(() => {
+          delete btnReset.dataset.armed;
+          btnReset.textContent = "🗑️ Set Semula Semua Kemajuan";
+        }, 4000);
+        return;
+      }
+      clearTimeout(resetConfirmTimer);
+      delete btnReset.dataset.armed;
+      btnReset.textContent = "🗑️ Set Semula Semua Kemajuan";
+      state.xp = 0;
+      state.streak = 0;
+      state.mastered = {};
+      saveState();
+      updateGlobalStats();
+      updateUnitProgressBar();
+      layoutOrbitMenu();
+      if (document.getElementById("unitView").classList.contains("active")) {
+        if (activeMode === "orbit") layoutOrbitCards();
+        else if (activeMode === "list") renderList();
+      }
+      toast("Semua kemajuan telah diset semula 🔄");
+    });
+
+    // Keyboard shortcuts (accessible desktop & tablet navigation)
+    document.addEventListener("keydown", e => {
+      const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : "";
+      if (tag === "input" || tag === "textarea" || tag === "select") return;
+
+      if (e.key === "Escape") {
+        if (udlDrawer.classList.contains("open")) { closeUdl(); return; }
+        if (document.getElementById("unitView").classList.contains("active")) goHome();
+        return;
+      }
+
+      if (udlDrawer.classList.contains("open")) return;
+
+      const onHome = document.getElementById("homeView").classList.contains("active");
+      if (onHome) {
+        if (e.key === "ArrowLeft") { e.preventDefault(); stepMenu(-1); }
+        else if (e.key === "ArrowRight") { e.preventDefault(); stepMenu(1); }
+        else if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openUnit(activeUnitIdx, "orbit"); }
+        return;
+      }
+
+      if (activeMode === "orbit") {
+        if (e.key === "ArrowLeft") { e.preventDefault(); stepCard(-1); }
+        else if (e.key === "ArrowRight") { e.preventDefault(); stepCard(1); }
+        else if (e.key === " ") { e.preventDefault(); toggleFlip(); }
+      } else if (activeMode === "quiz" && /^[1-4]$/.test(e.key)) {
+        const idx = Number(e.key) - 1;
+        const btns = document.querySelectorAll("#qOptions .option-btn");
+        if (btns[idx] && !btns[idx].disabled) btns[idx].click();
+      } else if (activeMode === "listen" && /^[1-4]$/.test(e.key)) {
+        const idx = Number(e.key) - 1;
+        const btns = document.querySelectorAll("#lOptions .option-btn");
+        if (btns[idx] && !btns[idx].disabled) btns[idx].click();
+      }
+    });
+
+    // Safe init
+    applySettingsUI();
+    buildOrbitMenu();
+    AudioEngine.updateVoiceInfo();
+  })();
+  </script>
+</body>
+</html>
